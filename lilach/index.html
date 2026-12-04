@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>לילך יונגר | סטודיו לקרמיקה ויצירה בתל אביב - סדנאות לאירועים, למשפחות ולצוותים</title>
@@ -11,9 +12,8 @@
 <meta property="og:title" content="לילך יונגר | סטודיו לקרמיקה ויצירה בתל אביב">
 <meta property="og:description" content="סדנאות קרמיקה ויצירה לאירועים, למשפחות ולצוותים, וטיפול משפחתי.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c8664a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fbf6ef' font-family='serif' font-weight='700'%3E%D7%9C%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Assistant-300-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/FrankRuhlLibre-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,13 +27,17 @@
 }
 </script>
 <style>
+@font-face{font-family:'Assistant';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/Assistant-300-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Assistant';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/Assistant-300-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/FrankRuhlLibre-400-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/FrankRuhlLibre-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
   :root{
     --cream:#fbf6ef;
     --paper:#fffdf9;
     --sand:#f1e4d3;
     --line:#e3d5c3;
-    --terra:#c2603f;
-    --terra-dark:#9d4a2f;
+    --terra:#a54d2c;
+    --terra-dark:#833c22;
     --sage:#7d9a7e;
     --ink:#2b2622;
     --muted:#6e645c;
@@ -45,7 +49,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.75;font-size:18px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.75;font-size:1.125rem;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   a{color:inherit}
@@ -105,7 +109,7 @@
   .trust{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
   .trust div{font-size:.95rem;color:var(--muted);line-height:1.4}
   .trust strong{display:block;color:var(--ink);font-size:1rem}
-  .stars{color:#e3a21a;letter-spacing:2px}
+  .stars{color:#b07a08;letter-spacing:2px}
   .arch{position:relative;justify-self:center;width:min(440px,100%)}
   .arch-img{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(43,38,34,.45)}
   .arch-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
@@ -235,7 +239,8 @@
   footer{background:var(--espresso-deep);color:#a99d92;padding:60px 0 30px;font-size:.95rem}
   .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
   .foot .brand strong{color:var(--cream)}
-  .foot h4{color:var(--cream);font-size:1rem;margin-bottom:14px}
+  .foot .brand span{color:#a99d92}
+  .foot .fh{color:var(--cream);font-family:var(--sans);font-weight:700;font-size:1rem;margin-bottom:14px}
   .foot ul{list-style:none;display:grid;gap:8px}
   .foot a{text-decoration:none;transition:color .2s}
   .foot a:hover{color:#f0b9a0}
@@ -252,9 +257,45 @@
   .wa-float.hide{opacity:0;transform:translateY(20px) scale(.8);pointer-events:none}
   @media(max-width:600px){.wa-float{width:52px;height:52px;bottom:18px;left:18px}}
 
+  /* A11Y */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .marquee{position:relative}
+  .marquee-pause{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:var(--espresso);color:var(--cream);cursor:pointer;display:grid;place-items:center}
+  .marquee-pause .icon{width:16px;height:16px}
+  .marquee.paused .marquee-track{animation-play-state:paused}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:#d9cec3;line-height:1.5}
+  .consent input{width:20px;height:20px;margin-top:2px;accent-color:#e9a487;flex-shrink:0}
+  .consent a{color:#f0b9a0}
+  .req{color:#f0b9a0}
+  .a11y-btn{position:fixed;bottom:24px;right:24px;z-index:55;width:52px;height:52px;border-radius:50%;background:#1d4f91;color:#fff;border:3px solid #fff;box-shadow:0 8px 20px -6px rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center}
+  .a11y-btn .icon{width:28px;height:28px}
+  .a11y-panel{position:fixed;bottom:88px;right:24px;z-index:56;width:min(300px,calc(100vw - 48px));background:#fff;color:#111;border-radius:16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.35);padding:18px;display:none}
+  .a11y-panel.open{display:block}
+  .a11y-panel h2{font-family:var(--sans);font-size:1.1rem;font-weight:700;margin-bottom:12px}
+  .a11y-panel button,.a11y-panel a{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:#f3f3f3;border:2px solid transparent;border-radius:10px;padding:10px 14px;margin-bottom:8px;font:600 .95rem var(--sans);color:#111;cursor:pointer;text-decoration:none;text-align:right}
+  .a11y-panel button[aria-pressed="true"]{background:#e3ecf8;border-color:#1d4f91}
+  .a11y-panel .a11y-close{position:absolute;top:10px;left:10px;width:34px;height:34px;padding:0;justify-content:center;background:none;margin:0}
+  /* text size */
+  html.fs-1{font-size:112.5%} html.fs-2{font-size:125%} html.fs-3{font-size:140%}
+  /* high contrast */
+  html.hc{--cream:#fff;--paper:#fff;--sand:#fff;--line:#000;--muted:#000;--ink:#000;--terra:#7a2c10;--terra-dark:#000;--espresso:#000;--espresso-deep:#000}
+  html.hc body::before{display:none}
+  html.hc .hero{background:#fff}
+  html.hc .contact .lead,html.hc .contact-list small,html.hc footer,html.hc .field label,html.hc .consent,html.hc form .note{color:#fff}
+  html.hc .field input,html.hc .field textarea{background:#000;border-color:#fff}
+  html.hc .tags li,html.hc .quote{border-color:#000}
+  html.hc .band-inner{background:#000}
+  /* highlight links */
+  html.hl a:not(.btn):not(.wa-float){text-decoration:underline!important;text-underline-offset:3px;outline:2px dashed currentColor;outline-offset:2px}
+  /* readable font */
+  html.rf h1,html.rf h2,html.rf h3,html.rf .marquee span,html.rf .quote p,html.rf .brand strong,html.rf .sign{font-family:Arial,var(--sans)!important}
+  /* stop motion */
+  html.nm *,html.nm *::before,html.nm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.nm .js .reveal,html.nm .reveal{opacity:1!important;transform:none!important}
+
   /* REVEAL */
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-  .reveal.show{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .js .reveal.show{opacity:1;transform:none}
   .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
   @media(prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -276,6 +317,9 @@
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></symbol>
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-4.2 0L7 18.2a3 3 0 0 1 0-4.2z"/><path d="M4 20l3-3"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+  <symbol id="i-a11y" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
@@ -293,7 +337,7 @@
       <li><a href="#contact">צרו קשר</a></li>
     </ul>
     <a class="btn sm nav-cta" href="#contact">לתיאום סדנה</a>
-    <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </nav>
 </header>
 
@@ -303,28 +347,29 @@
     <div class="wrap hero-grid">
       <div>
         <span class="kicker reveal">סטודיו לקרמיקה ויצירה · תל אביב</span>
-        <h1 class="reveal d1">מקום של <em>יצירה<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9C50 3 150 2 198 7"/></svg></em><br>וחיבור אמיתי</h1>
+        <h1 class="reveal d1">מקום של <em>יצירה<svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9C50 3 150 2 198 7"/></svg></em><br>וחיבור אמיתי</h1>
         <p class="lead reveal d2">סדנאות קרמיקה ויצירה לימי הולדת, לאירועים משפחתיים ולצוותים, וטיפול משפחתי. מפגשים שבהם יוצרים יחד, צוחקים, מתרגשים ומתחברים מחדש.</p>
         <div class="hero-ctas reveal d3">
-          <a class="btn" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%93%D7%A0%D7%90%D7%95%D7%AA" target="_blank" rel="noopener"><svg class="icon fill"><use href="#i-wa"/></svg>לשיחה בוואטסאפ</a>
+          <a class="btn" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%93%D7%A0%D7%90%D7%95%D7%AA" target="_blank" rel="noopener"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg>לשיחה בוואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>
           <a class="btn ghost" href="#services">לכל הסדנאות</a>
         </div>
         <div class="trust reveal d3">
           <div><strong>בוגרת בצלאל</strong>עיצוב קרמי</div>
           <div><strong>M.A</strong>טיפול באמצעות אמנויות</div>
-          <div><strong class="stars" aria-label="5 כוכבים">★★★★★</strong>ביקורות בגוגל</div>
+          <div><strong class="stars" role="img" aria-label="דירוג 5 כוכבים">★★★★★</strong>ביקורות בגוגל</div>
         </div>
       </div>
       <div class="arch reveal d2">
         <div class="arch-img"><img src="img/ceramics.jpg" alt="פסלי קרמיקה וכלים בעבודת יד מסדנה של לילך" fetchpriority="high"></div>
-        <div class="badge"><span class="dot"><svg class="icon"><use href="#i-pin"/></svg></span><div><strong>סטודיו בלב תל אביב</strong>סמוך לכיכר רבין</div></div>
+        <div class="badge"><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>סטודיו בלב תל אביב</strong>סמוך לכיכר רבין</div></div>
       </div>
     </div>
   </section>
 
   <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
+  <div class="marquee" id="marquee">
+    <button class="marquee-pause" id="marqueePause" aria-label="עצירת הטקסט הנע" aria-pressed="false"><svg class="icon fill" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    <div class="marquee-track" aria-hidden="true">
       <span>ימי הולדת</span><span>אירועים משפחתיים</span><span>בר ובת מצווה</span><span>גיבוש צוותים</span><span>סדנה בוטנית</span><span>מרבלינג</span><span>סדנת הדפס</span><span>קרמיקה משפחתית</span>
       <span>ימי הולדת</span><span>אירועים משפחתיים</span><span>בר ובת מצווה</span><span>גיבוש צוותים</span><span>סדנה בוטנית</span><span>מרבלינג</span><span>סדנת הדפס</span><span>קרמיקה משפחתית</span>
     </div>
@@ -347,9 +392,9 @@
         <p>הסטודיו ממוקם בלב תל אביב, סמוך לכיכר רבין. אזור שבו יש לכאורה אפשרויות רבות למפגשים, אבל הרגשתי שחסרה כאן סביבה טבעית וחיפשתי אפשרות אחרת למפגש אמיתי, מקרב וחווייתי.</p>
         <p>אני מטפלת, יוצרת ומנחת סדנאות יצירה והתפתחות אישית דרך מפגש יצירתי בחומר לצוותים, מטפלים ומשפחות.</p>
         <ul class="creds">
-          <li><svg class="icon"><use href="#i-cap"/></svg>בוגרת המחלקה לעיצוב קרמי בבצלאל</li>
-          <li><svg class="icon"><use href="#i-brush"/></svg>מטפלת בהבעה ויצירה (M.A)</li>
-          <li><svg class="icon"><use href="#i-heart"/></svg>מתמחה בטיפול זוגי ומשפחתי באוניברסיטת תל אביב</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>בוגרת המחלקה לעיצוב קרמי בבצלאל</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-brush"/></svg>מטפלת בהבעה ויצירה (M.A)</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>מתמחה בטיפול זוגי ומשפחתי באוניברסיטת תל אביב</li>
         </ul>
         <p class="sign">לילך<small>ימים יפים, מלאי יצירה ואהבה</small></p>
       </div>
@@ -374,7 +419,7 @@
             <p>ימי הולדת וחגיגות משפחתיות. הערב מתחלק לחלק חווייתי שמוקדש כולו לחוגג או לחוגגת, ולחלק יצירתי שבו כולם מכינים כלים מקרמיקה. כל אחד יוצא הביתה עם מזכרת אמיתית מהערב.</p>
             <ul class="tags"><li>ימי הולדת</li><li>אירועים משפחתיים</li><li>בר ובת מצווה</li></ul>
           </div>
-          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2" target="_blank" rel="noopener">לפרטים<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
         </article>
         <article class="svc reveal">
           <span class="svc-num">02</span>
@@ -383,7 +428,7 @@
             <p>מסיבות סיום, ימי גיבוש וערבי צוות. אני מגיעה עם כל הציוד והחומרים, גם לקבוצות גדולות, ומלווה כל משתתף ומשתתפת עד לתוצר מוגמר.</p>
             <ul class="tags"><li>גיבוש צוותים</li><li>מסיבות סיום</li><li>קבוצות גדולות</li></ul>
           </div>
-          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
         </article>
         <article class="svc reveal">
           <span class="svc-num">03</span>
@@ -392,7 +437,7 @@
             <p>טיפול משפחתי וקבוצות שמשלבות יצירה בחומר ותמיכה, כמו קורס קדרות ותמיכה לאמהות לילדים עם צרכים מיוחדים. מרחב בטוח, חם ומכיל.</p>
             <ul class="tags"><li>טיפול משפחתי</li><li>טיפול זוגי</li><li>קבוצות תמיכה</li></ul>
           </div>
-          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%90%D7%95%20%D7%A2%D7%9C%20%D7%A7%D7%91%D7%95%D7%A6%D7%95%D7%AA%20%D7%94%D7%AA%D7%9E%D7%99%D7%9B%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%90%D7%95%20%D7%A2%D7%9C%20%D7%A7%D7%91%D7%95%D7%A6%D7%95%D7%AA%20%D7%94%D7%AA%D7%9E%D7%99%D7%9B%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
         </article>
       </div>
     </div>
@@ -405,7 +450,7 @@
         <span class="kicker">איך מתחילים</span>
         <h2 class="h2">שלושה צעדים, ואנחנו בסטודיו</h2>
         <p class="lead">בלי טפסים מסובכים ובלי התחייבות. פשוט כותבים לי, ומשם נמשיך יחד.</p>
-        <a class="btn" href="https://wa.me/972559500750" target="_blank" rel="noopener"><svg class="icon fill"><use href="#i-wa"/></svg>לשליחת הודעה</a>
+        <a class="btn" href="https://wa.me/972559500750" target="_blank" rel="noopener"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg>לשליחת הודעה<span class="sr-only"> (נפתח בחלון חדש)</span></a>
       </div>
       <ol class="timeline">
         <li class="reveal"><span class="t-label">שלב ראשון</span><h3>שולחים הודעה</h3><p>כותבים לי בוואטסאפ או משאירים פרטים בטופס.</p></li>
@@ -425,19 +470,19 @@
       </div>
       <div class="quotes">
         <blockquote class="quote reveal">
-          <div class="stars" aria-label="5 כוכבים">★★★★★</div>
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">★★★★★</div>
           <p>חגגנו יום הולדת שבעים לחמותי בסדנה משפחתית. היה לנו ערב מיוחד של גיבוש, חיבור ונוכחות משפחתית. צחקנו, התרגשנו ובעיקר היינו כולנו ביחד. העניקנו מתנה נהדרת לחמותי עם סיפורים מכל תקופות חייה ויצאנו עם תוצרים נפלאים ויפים שנשארים כזיכרון מתוק לחוויה הנהדרת.</p>
-          <div class="who"><span class="ini">T</span><div><strong>Tehila Pomeranc</strong><small>ביקורת בגוגל</small></div></div>
+          <div class="who"><span class="ini">T</span><div><strong lang="en">Tehila Pomeranc</strong><small>ביקורת בגוגל</small></div></div>
         </blockquote>
         <blockquote class="quote reveal d1">
-          <div class="stars" aria-label="5 כוכבים">★★★★★</div>
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">★★★★★</div>
           <p>הזמנו את לילך לסדנת קרמיקה למסיבת סיום למורים, 70 מורים. היא הגיעה עם כל הציוד, החומרים וגם עם מוסיקה רקע... הסבירה בסבלנות מס' פעמים, הדגימה, תיקנה ועברה בין כולם. הרגשנו שיש שלושה מדריכים. הסדנה היתה מקסימה ומגבשת והתוצרים היו נפלאים. מומלץ בחום!</p>
           <div class="who"><span class="ini">ע</span><div><strong>ערן הסר</strong><small>ביקורת בגוגל</small></div></div>
         </blockquote>
         <blockquote class="quote reveal d2">
-          <div class="stars" aria-label="5 כוכבים">★★★★★</div>
+          <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">★★★★★</div>
           <p>לילך נשמה אמיתית. עשינו אצלה קורס קדרות ותמיכה לאמהות לילדים עם צרכים מיוחדים וזה פשוט היה הכל בשבילי. לילך כל כך אמפתית, מכילה, חמה ומכוונת, והיא יצרה מרחב בטוח ונעים. ממליצה מכל הלב.</p>
-          <div class="who"><span class="ini">D</span><div><strong>Deborah Danan</strong><small>ביקורת בגוגל</small></div></div>
+          <div class="who"><span class="ini">D</span><div><strong lang="en">Deborah Danan</strong><small>ביקורת בגוגל</small></div></div>
         </blockquote>
       </div>
     </div>
@@ -464,21 +509,23 @@
         <h2 class="h2">בואו נדבר</h2>
         <p class="lead" style="margin-top:14px">אשמח לענות על כל שאלה ולתאם שיחת היכרות.</p>
         <ul class="contact-list">
-          <li><a href="https://wa.me/972559500750" target="_blank" rel="noopener"><span class="ic"><svg class="icon fill"><use href="#i-wa"/></svg></span><div><small>וואטסאפ</small>שליחת הודעה</div></a></li>
-          <li><a href="tel:+972559500750"><span class="ic"><svg class="icon"><use href="#i-phone"/></svg></span><div><small>טלפון</small><span dir="ltr">055-950-0750</span></div></a></li>
-          <li><a href="mailto:Lilach.therapy1@gmail.com"><span class="ic"><svg class="icon"><use href="#i-mail"/></svg></span><div><small>מייל</small>Lilach.therapy1@gmail.com</div></a></li>
-          <li><a href="https://www.instagram.com/lilachyunger/" target="_blank" rel="noopener"><span class="ic"><svg class="icon"><use href="#i-ig"/></svg></span><div><small>אינסטגרם</small>lilachyunger@</div></a></li>
-          <li><a href="https://www.facebook.com/share/18929D6BzW/" target="_blank" rel="noopener"><span class="ic"><svg class="icon"><use href="#i-fb"/></svg></span><div><small>פייסבוק</small>לעמוד שלי</div></a></li>
-          <li><a href="#contact"><span class="ic"><svg class="icon"><use href="#i-pin"/></svg></span><div><small>הסטודיו</small>תל אביב, סמוך לכיכר רבין</div></a></li>
+          <li><a href="https://wa.me/972559500750" target="_blank" rel="noopener"><span class="ic"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg></span><div><small>וואטסאפ</small>שליחת הודעה</div><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
+          <li><a href="tel:+972559500750"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><div><small>טלפון</small><span dir="ltr">055-950-0750</span></div></a></li>
+          <li><a href="mailto:Lilach.therapy1@gmail.com"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><small>מייל</small>Lilach.therapy1@gmail.com</div></a></li>
+          <li><a href="https://www.instagram.com/lilachyunger/" target="_blank" rel="noopener"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg></span><div><small>אינסטגרם</small><span dir="ltr" lang="en">@lilachyunger</span></div><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
+          <li><a href="https://www.facebook.com/share/18929D6BzW/" target="_blank" rel="noopener"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg></span><div><small>פייסבוק</small>לעמוד שלי</div><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
+          <li><a href="#contact"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><small>הסטודיו</small>תל אביב, סמוך לכיכר רבין</div></a></li>
         </ul>
       </div>
       <form class="reveal d1" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
         <h3>השאירו פרטים ואחזור אליכם</h3>
+        <p class="note" style="text-align:right;margin-top:-8px">שדות המסומנים ב-<span class="req" aria-hidden="true">*</span> הם שדות חובה</p>
         <input type="hidden" name="form-name" value="contact">
         <p hidden><label>לא למלא: <input name="bot-field"></label></p>
-        <div class="field"><label for="f-name">שם מלא</label><input id="f-name" type="text" name="name" autocomplete="name" placeholder="איך קוראים לך?" required></div>
-        <div class="field"><label for="f-phone">טלפון</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="rtl" required></div>
+        <div class="field"><label for="f-name">שם מלא <span class="req" aria-hidden="true">*</span></label><input id="f-name" type="text" name="name" autocomplete="name" placeholder="איך קוראים לך?" required></div>
+        <div class="field"><label for="f-phone">טלפון <span class="req" aria-hidden="true">*</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="rtl" required></div>
         <div class="field"><label for="f-msg">במה אוכל לעזור?</label><textarea id="f-msg" name="message" placeholder="למשל: יום הולדת 70 לאמא, בערך 15 משתתפים"></textarea></div>
+        <label class="consent"><input type="checkbox" name="privacy-consent" value="yes" required> <span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות<span class="sr-only"> (נפתח בחלון חדש)</span></a> ואני מאשר/ת שהפרטים שלי יישמרו לצורך מענה לפנייה <span class="req" aria-hidden="true">*</span></span></label>
         <button class="btn" type="submit">שליחה</button>
         <p class="note">אני קוראת כל הודעה בעצמי, ואחזור אליכם בהקדם</p>
       </form>
@@ -493,25 +540,40 @@
         <a href="#top" class="brand"><strong>לילך יונגר</strong><span>סטודיו לקרמיקה ויצירה</span></a>
         <p style="margin-top:14px;max-width:320px">סדנאות קרמיקה ויצירה לאירועים, למשפחות ולצוותים, וטיפול משפחתי. תל אביב, סמוך לכיכר רבין.</p>
         <div class="social">
-          <a href="https://www.instagram.com/lilachyunger/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg class="icon"><use href="#i-ig"/></svg></a>
-          <a href="https://www.facebook.com/share/18929D6BzW/" target="_blank" rel="noopener" aria-label="פייסבוק"><svg class="icon"><use href="#i-fb"/></svg></a>
-          <a href="https://wa.me/972559500750" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg class="icon fill"><use href="#i-wa"/></svg></a>
+          <a href="https://www.instagram.com/lilachyunger/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+          <a href="https://www.facebook.com/share/18929D6BzW/" target="_blank" rel="noopener" aria-label="פייסבוק"><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+          <a href="https://wa.me/972559500750" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
         </div>
       </div>
       <div>
-        <h4>ניווט</h4>
+        <h2 class="fh">ניווט</h2>
         <ul><li><a href="#about">עליי</a></li><li><a href="#services">סדנאות</a></li><li><a href="#how">איך מתחילים</a></li><li><a href="#reviews">ביקורות</a></li></ul>
       </div>
       <div>
-        <h4>יצירת קשר</h4>
-        <ul><li><a href="tel:+972559500750" dir="ltr">055-950-0750</a></li><li><a href="mailto:Lilach.therapy1@gmail.com">Lilach.therapy1@gmail.com</a></li><li><a href="#contact">השארת פרטים</a></li></ul>
+        <h2 class="fh">יצירת קשר</h2>
+        <ul><li><a href="tel:+972559500750" dir="ltr">055-950-0750</a></li><li><a href="mailto:Lilach.therapy1@gmail.com">Lilach.therapy1@gmail.com</a></li><li><a href="#contact">השארת פרטים</a></li><li><a href="accessibility.html">הצהרת נגישות</a></li><li><a href="privacy.html">מדיניות פרטיות</a></li></ul>
       </div>
     </div>
     <p class="copy">© <span id="y"></span> לילך יונגר. כל הזכויות שמורות.</p>
   </div>
 </footer>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/972559500750" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg class="icon fill"><use href="#i-wa"/></svg></a>
+<aside aria-label="פעולות מהירות">
+<button class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg class="icon" aria-hidden="true"><use href="#i-a11y"/></svg></button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="תפריט נגישות">
+  <button class="a11y-close" id="a11yClose" aria-label="סגירת תפריט הנגישות"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <h2>תפריט נגישות</h2>
+  <button data-a="fs" aria-pressed="false">הגדלת טקסט <span data-fs-label>רגיל</span></button>
+  <button data-a="hc" aria-pressed="false">ניגודיות גבוהה</button>
+  <button data-a="hl" aria-pressed="false">הדגשת קישורים</button>
+  <button data-a="rf" aria-pressed="false">גופן קריא</button>
+  <button data-a="nm" aria-pressed="false">עצירת אנימציות</button>
+  <button data-a="reset">איפוס הגדרות</button>
+  <a href="accessibility.html">הצהרת נגישות</a>
+</div>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/972559500750" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+</aside>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
@@ -531,6 +593,50 @@
   };
   burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // escape closes menus
+  addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); setA11y(false); } });
+
+  // marquee pause
+  const mq = document.getElementById('marquee'), mqBtn = document.getElementById('marqueePause');
+  mqBtn.addEventListener('click', () => {
+    const p = mq.classList.toggle('paused');
+    mqBtn.setAttribute('aria-pressed', p);
+    mqBtn.setAttribute('aria-label', p ? 'הפעלת הטקסט הנע' : 'עצירת הטקסט הנע');
+    mqBtn.querySelector('use').setAttribute('href', p ? '#i-play' : '#i-pause');
+  });
+
+  // accessibility menu
+  const root = document.documentElement, a11yBtn = document.getElementById('a11yBtn'), panel = document.getElementById('a11yPanel');
+  const store = JSON.parse(localStorage.getItem('a11y') || '{}');
+  const fsNames = ['רגיל', 'גדול', 'גדול יותר', 'הכי גדול'];
+  function apply() {
+    root.classList.remove('fs-1', 'fs-2', 'fs-3');
+    if (store.fs) root.classList.add('fs-' + store.fs);
+    ['hc', 'hl', 'rf', 'nm'].forEach(k => root.classList.toggle(k, !!store[k]));
+    panel.querySelectorAll('[data-a]').forEach(b => {
+      const k = b.dataset.a; if (k === 'reset') return;
+      b.setAttribute('aria-pressed', k === 'fs' ? String(!!store.fs) : String(!!store[k]));
+    });
+    panel.querySelector('[data-fs-label]').textContent = fsNames[store.fs || 0];
+    localStorage.setItem('a11y', JSON.stringify(store));
+  }
+  function setA11y(open) {
+    panel.classList.toggle('open', open);
+    a11yBtn.setAttribute('aria-expanded', open);
+    if (open) panel.querySelector('button[data-a]').focus();
+  }
+  a11yBtn.addEventListener('click', () => setA11y(!panel.classList.contains('open')));
+  document.getElementById('a11yClose').addEventListener('click', () => { setA11y(false); a11yBtn.focus(); });
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const k = b.dataset.a;
+    if (k === 'reset') Object.keys(store).forEach(x => delete store[x]);
+    else if (k === 'fs') store.fs = ((store.fs || 0) + 1) % 4;
+    else store[k] = !store[k];
+    apply();
+  });
+  apply();
 
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => {
