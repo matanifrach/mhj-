@@ -552,6 +552,13 @@
     .ws{border-radius:16px}.ws-media{aspect-ratio:4/3}.ws-media::before{inset:8px}.ws-media::after{top:8px;right:8px;font-size:.66rem;padding:3px 9px}
     .ws-info{padding:12px 12px 14px}.ws h3{font-size:1.05rem}.ws-desc{display:none}
     .ws-price strong{font-size:1.2rem}.ws-book{padding:11px 8px;font-size:.92rem;border-radius:10px;margin-top:8px}.ws-ask{font-size:.76rem}}
+
+  /* store photos */
+  .ws-media{background:#e9dfd2}
+  .ws-media::before{display:none}
+  .ws-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,50%);transform:scale(max(var(--z,1),1.12));translate:0 var(--py,0%);transform-origin:var(--x,50%) var(--y,50%);transition:transform .8s var(--ease)}
+  .ws:hover .ws-img{transform:scale(calc(max(var(--z,1),1.12) * 1.06))}
+  .ws-media::after{z-index:2}
   @media(prefers-reduced-motion:reduce){.hero-shade{display:none}}
 </style>
 </head>
@@ -657,7 +664,7 @@
       <p class="shop-count" id="shopStatus" role="status" aria-live="polite">מוצגות 7 סדנאות</p>
       <ul class="shop-grid">
         <li class="ws reveal" data-cat="family">
-          <div class="ws-media t1"><svg class="icon" aria-hidden="true"><use href="#i-clay"/></svg></div>
+          <div class="ws-media t1"><img class="ws-img" src="img/group.webp" alt="" width="822" height="612" loading="lazy" style="--x:50%;--y:45%;--z:1"></div>
           <div class="ws-info">
             <h3>קרמיקה משפחתית</h3><p class="ws-desc">מפגש יצירה בחומר לכל המשפחה, לכל הדורות, מהצעירים ועד סבא וסבתא.</p>
             <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
@@ -666,7 +673,7 @@
           </div>
         </li>
         <li class="ws reveal" data-cat="family">
-          <div class="ws-media t2"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></div>
+          <div class="ws-media t2"><img class="ws-img" src="img/ceramics.webp" alt="" width="822" height="548" loading="lazy" style="--x:88%;--y:18%;--z:1.2"></div>
           <div class="ws-info">
             <h3>יום הולדת</h3><p class="ws-desc">מפגש שכולו מוקדש לחוגג או לחוגגת, עם סיפורים, זיכרונות ואלבום שנשאר לתמיד.</p>
             <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
@@ -675,7 +682,7 @@
           </div>
         </li>
         <li class="ws reveal" data-cat="family">
-          <div class="ws-media t3"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
+          <div class="ws-media t3"><img class="ws-img" src="img/ceramics.webp" alt="" width="822" height="548" loading="lazy" style="--x:62%;--y:72%;--z:1.15"></div>
           <div class="ws-info">
             <h3>בר ובת מצווה</h3><p class="ws-desc">דרך משמעותית ויצירתית לציין את הרגע, יחד עם המשפחה.</p>
             <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
@@ -684,7 +691,7 @@
           </div>
         </li>
         <li class="ws reveal" data-cat="teams">
-          <div class="ws-media t4"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg></div>
+          <div class="ws-media t4"><img class="ws-img" src="img/group.webp" alt="" width="822" height="612" loading="lazy" style="--x:96%;--y:30%;--z:1.2"></div>
           <div class="ws-info">
             <h3>גיבוש צוות</h3><p class="ws-desc">ימי גיבוש, ערבי צוות ומסיבות סיום. אני מגיעה עם כל הציוד, גם לקבוצות גדולות.</p>
             <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
@@ -693,7 +700,7 @@
           </div>
         </li>
         <li class="ws reveal" data-cat="tech">
-          <div class="ws-media t3"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+          <div class="ws-media t3"><img class="ws-img" src="img/ceramics.webp" alt="" width="822" height="548" loading="lazy" style="--x:42%;--y:28%;--z:1.35"></div>
           <div class="ws-info">
             <h3>סדנה בוטנית</h3>
             <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
@@ -702,7 +709,7 @@
           </div>
         </li>
         <li class="ws reveal" data-cat="tech">
-          <div class="ws-media t1"><svg class="icon" aria-hidden="true"><use href="#i-swirl"/></svg></div>
+          <div class="ws-media t1"><img class="ws-img" src="img/group.webp" alt="" width="822" height="612" loading="lazy" style="--x:45%;--y:88%;--z:1.7"></div>
           <div class="ws-info">
             <h3>מרבלינג</h3>
             <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
@@ -711,7 +718,7 @@
           </div>
         </li>
         <li class="ws reveal" data-cat="tech">
-          <div class="ws-media t2"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg></div>
+          <div class="ws-media t2"><img class="ws-img" src="img/ceramics.webp" alt="" width="822" height="548" loading="lazy" style="--x:10%;--y:62%;--z:1.25"></div>
           <div class="ws-info">
             <h3>סדנת הדפס</h3>
             <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
