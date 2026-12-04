@@ -238,5 +238,17 @@ const FILES = (() => {
     ].map(([t, ext, kind, n, folder]) => ({ name: t + '.' + ext, title: prettyTitle(t + '.' + ext), ext, kind, path: [...(folder ? [folder] : []), t + '.' + ext], h: null, date: SMART.dateFromName(t) || d(n), size: 0 }));
   }
 
-  return { init, open, close, connect, TYPES };
+  // תמונות בשביל מסגרת התמונות. לא מבקש הרשאה, רק משתמש במה שכבר אושר
+  async function images() {
+    if (!items.length && !demo && 'showDirectoryPicker' in window) {
+      root = root || await getRoot().catch(() => null);
+      if (root && await root.queryPermission({ mode: 'read' }) === 'granted') {
+        let list = []; try { list = await scan(root); } catch {}
+        list.sort((a, b) => b.date - a.date); setItems(list);
+      }
+    }
+    return items.filter(it => it.kind === 'image' && it.h && IN_PAGE.includes(it.ext));
+  }
+
+  return { init, open, close, connect, images, TYPES };
 })();

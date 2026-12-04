@@ -45,6 +45,10 @@
   .tile .ic{font-size:clamp(2rem,9vh,4.2rem);line-height:1}
   .tile .lb{font-size:2rem;font-weight:800;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.25)}
   .tile.busy{opacity:.6;pointer-events:none}
+  .grid.dense{gap:1rem}
+  .grid.dense .tile{padding:.6rem;gap:.2rem}
+  .grid.dense .tile .ic{font-size:clamp(1.8rem,6.5vh,3.2rem)}
+  .grid.dense .tile .lb{font-size:1.65rem}
 
   /* כפתור עזרה */
   .help{border:0;border-radius:1.4rem;background:var(--help);color:#fff;font:inherit;font-size:2rem;font-weight:800;
@@ -115,6 +119,78 @@
   .p-audio-ic{font-size:9rem}
   .pbar{display:flex;justify-content:center}
   .pbtn{border:0;border-radius:1.2rem;background:var(--focus);color:#fff;font:inherit;font-size:1.8rem;font-weight:800;padding:.8rem 2.4rem;cursor:pointer}
+
+  /* ===== אפליקציות ===== */
+  .readbtn{border:0;background:#fff;border:3px solid var(--line);border-radius:50%;width:4rem;height:4rem;font-size:2rem;cursor:pointer}
+  .readbtn:hover{outline:.3rem solid var(--focus)}
+  .hbar{display:flex;gap:1rem;flex-wrap:wrap}
+  .hitem{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#fff3cd;border:3px solid #f2d27a;border-radius:1rem;padding:.5rem 1rem;font-size:1.4rem;font-weight:700}
+  .hitem button{border:0;border-radius:.8rem;background:#25a35a;color:#fff;font:inherit;font-size:1.2rem;padding:.4rem 1rem;cursor:pointer;white-space:nowrap}
+  .abody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:1rem;padding:.3rem}
+  .editbtn{font-size:1.4rem;position:relative;overflow:hidden}
+  .editbtn.on{background:var(--focus);color:#fff;border-color:var(--focus)}
+  .lp::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--focus);transform:scaleX(0);transform-origin:right;transition:transform 3s linear}
+  .lp.holding::after{transform:scaleX(1)}
+  .hint-big{font-size:1.3rem;color:var(--muted)}
+  .big-btn.gray{background:#6c757d}.big-btn.red{background:var(--help)}.big-btn.green{background:#2a9d4b}.big-btn.wa{background:#25a35a}.big-btn.orange{background:#e8a317}
+  .big-btn.small{font-size:1.1rem;padding:.4rem .9rem}
+  .addbig{align-self:flex-start;font-size:1.7rem}
+  .mbtns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
+  #aModalBody .mbtns{position:sticky;bottom:-1.6rem;background:inherit;padding:.8rem 0 1rem;margin-bottom:-1rem}
+  .timepick{align-items:center;width:max-content;gap:.5rem}.timepick select{font-size:2rem;padding:.3rem .8rem}.timepick b{font-size:2rem}
+  .form{display:flex;flex-direction:column;gap:.25rem}
+  .form label{font-size:1.25rem;font-weight:700;margin-top:.4rem}
+  .form input,.form select,.notein{font:inherit;font-size:1.4rem;padding:.6rem .9rem;border:3px solid var(--line);border-radius:.9rem;background:#fff;user-select:text}
+  .form input:focus,.notein:focus{outline:none;border-color:var(--focus)}
+  .row2{display:flex;gap:.6rem}.row2 select{flex:1}
+  .chips.small .fchip{font-size:1.2rem;padding:.35rem .9rem}
+  .timein{font-size:1.8rem!important;width:max-content}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:1.2rem}
+  .pcard{border:3px solid var(--line);background:#fff;border-radius:1.4rem;padding:1.2rem .8rem;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+  .pcard:hover,.pcard:focus-visible{outline:.35rem solid var(--focus)}
+  .pcard.add{border-style:dashed}
+  .av{width:7rem;height:7rem;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 .2rem .6rem rgba(0,0,0,.2)}
+  .av-e{display:flex;align-items:center;justify-content:center;font-size:3.6rem;background:#fde8d7}
+  .pn{font-size:1.8rem;font-weight:800}.pr{font-size:1.25rem;color:var(--muted)}
+  .person-big{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
+  .person-big .av{width:10rem;height:10rem}.person-big h2{margin:.4rem 0 0}
+  .phone{font-size:1.8rem;font-weight:700;direction:ltr}
+  .person-photo{display:flex;align-items:center;gap:1rem}
+  .rlist{display:flex;flex-direction:column;gap:.8rem}
+  .rcard{display:flex;align-items:center;gap:1.2rem;background:#fff;border:3px solid var(--line);border-radius:1.2rem;padding:.8rem 1.2rem}
+  .rcard.done{opacity:.55}
+  .rt{font-size:2.4rem;font-weight:800;direction:ltr;min-width:6.5rem}
+  .rx{flex:1}.rtext{font-size:1.7rem;font-weight:700}.rrep{font-size:1.15rem;color:var(--muted)}
+  .ibtn{border:0;background:#f1ece3;border-radius:.8rem;font-size:1.5rem;padding:.5rem .8rem;cursor:pointer}
+  .ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.2rem}
+  .note{border:0;border-radius:.4rem 1.4rem .4rem .4rem;padding:1.2rem;min-height:10rem;text-align:right;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 .3rem .8rem rgba(0,0,0,.12);transform:rotate(-.6deg)}
+  .note:nth-child(even){transform:rotate(.6deg)}
+  .note:hover{outline:.35rem solid var(--focus)}
+  .ntext{font-size:1.5rem;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+  .ndate{font-size:1rem;color:#555;margin-top:.6rem}
+  .notein{width:100%;min-height:14rem;resize:vertical;font-size:1.6rem}
+  .calc{align-self:center;width:min(30rem,100%);display:flex;flex-direction:column;gap:.8rem}
+  .cdisp{background:#1d1d1f;color:#fff;font-size:3.2rem;font-weight:700;text-align:right;padding:.6rem 1.2rem;border-radius:1rem;overflow:hidden;white-space:nowrap}
+  .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+  .ck{font:inherit;font-size:2.2rem;font-weight:700;border:0;border-radius:1rem;padding:.6rem 0;background:#fff;box-shadow:0 .25rem 0 #ddd;cursor:pointer}
+  .ck:active{transform:translateY(.15rem);box-shadow:none}
+  .ck.op{background:#ffe2b8}.ck.fn{background:#e9ecef}.ck.eq{background:var(--focus);color:#fff;grid-column:span 2}.ck.zero{grid-column:span 1}
+  .app-calc{justify-content:center}
+  .alarm-modal .box{background:#fff8e1;border:6px solid #e8a317;text-align:center}
+  .alarm{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+  .al-ic{font-size:6rem;animation:pulse 1s infinite}.al-time{font-size:3rem;font-weight:800;direction:ltr}.al-text{font-size:2.6rem;font-weight:800}
+  .alarm-modal .mbtns{justify-content:center}
+  #aModal{z-index:20}
+  .filebtn{border:1px solid #ccc;background:#f3f3f3;border-radius:.5em;padding:.4em .6em;cursor:pointer;font-weight:400!important;margin:0!important}
+  .frame{position:fixed;inset:0;z-index:15;background:radial-gradient(circle at 30% 20%,#3b2f2a,#111 70%);cursor:none}
+  .frame-imgs{position:absolute;inset:0}
+  .fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 2s}
+  .fimg.show{opacity:1}
+  .frame-clock{position:absolute;bottom:2rem;right:2.5rem;color:#fff;text-shadow:0 2px 12px #000;display:flex;flex-direction:column}
+  .frame-clock b{font-size:5rem;direction:ltr;text-align:right}.frame-clock span{font-size:1.8rem}
+  .frame.noimg .frame-clock{inset:0;align-items:center;justify-content:center}
+  .frame.noimg .frame-clock b{font-size:10rem;text-align:center}.frame.noimg .frame-clock span{font-size:2.6rem}
+  .frame-hint{position:absolute;top:1.2rem;left:0;right:0;text-align:center;color:#fff9;font-size:1.2rem}
 </style>
 </head>
 <body>
@@ -125,10 +201,12 @@
       <div class="date" id="date"></div>
     </div>
     <div class="side">
+      <button class="readbtn" id="readBtn" title="תקריאי לי">🔊</button>
       <div class="weather" id="weather" hidden></div>
       <div class="clock" id="clock">--:--</div>
     </div>
   </header>
+  <div class="hbar" id="hbar" hidden></div>
 
   <form class="search" id="search">
     <input id="q" type="search" placeholder="מה תרצי לחפש? כתבי כאן..." autocomplete="off">
@@ -141,6 +219,24 @@
   <button class="help" id="help">🆘 צריכה עזרה? לחצי כאן</button>
 </div>
 
+
+<!-- אפליקציות -->
+<div class="wrap" id="appView" hidden>
+  <div class="topbar">
+    <button class="back" id="aBack">➡ חזרה למסך הבית</button>
+    <h1 id="aTitle"></h1>
+    <button class="ghost editbtn" id="aEdit" hidden>✏️</button>
+  </div>
+  <div class="abody" id="aBody"></div>
+</div>
+<div class="modal" id="aModal"><div class="box" id="aModalBody"></div></div>
+
+<!-- מסגרת תמונות -->
+<div class="frame" id="frame" hidden>
+  <div class="frame-imgs" id="frameImgs"></div>
+  <div class="frame-clock" id="frameClock"></div>
+  <div class="frame-hint">לחצי בכל מקום כדי לחזור</div>
+</div>
 
 <!-- הקבצים שלי -->
 <div class="wrap" id="filesView" hidden>
@@ -203,10 +299,17 @@
     <label>מזג אוויר - עיר</label>
     <select id="sCity"></select>
 
+    <label>מסגרת תמונות כשלא משתמשים במחשב</label>
+    <select id="sFrame"><option value="0">כבויה</option><option value="5">אחרי 5 דקות</option><option value="10">אחרי 10 דקות</option><option value="20">אחרי 20 דקות</option><option value="30">אחרי חצי שעה</option></select>
+    <label>התראות של Windows לתזכורות (כדי שיופיעו גם מעל יוטיוב)</label>
+    <div class="actions" style="margin-top:0"><button id="sNotif">🔔 לאפשר התראות</button></div>
+    <label>גיבוי והעברה (אנשים, תזכורות, פתקים והגדרות)</label>
+    <div class="actions" style="margin-top:0"><button id="sExport">⬇️ שמירת גיבוי לקובץ</button><label class="filebtn">⬆️ טעינת גיבוי<input type="file" id="sImport" accept=".json,application/json" hidden></label></div>
+    <p class="hint" style="margin:.3em 0 0">טיפ: אפשר להכין הכל במחשב שלך, לשמור גיבוי, ולטעון אותו אצל סבתא. (תיקיית הקבצים לא עוברת בגיבוי, בוחרים אותה במחשב שלה)</p>
     <label>תיקיית הקבצים של סבתא</label>
     <div class="actions" style="margin-top:0"><button id="sFolder">📂 בחירה / החלפה של התיקייה</button></div>
     <h2 style="margin-top:1em">אריחים</h2>
-    <div class="hint">אימוג'י · שם · קישור · צבע · הזזה למעלה/למטה · מחיקה. קישורים מיוחדים: app:files (כל הקבצים), app:files:video / audio / doc / image</div>
+    <div class="hint">אימוג'י · שם · קישור · צבע · הזזה למעלה/למטה · מחיקה. קישורים מיוחדים: app:files (כל הקבצים), app:files:video / audio / doc / image, app:people, app:reminders, app:notes, app:calc</div>
     <div id="tiles"></div>
     <div class="actions">
       <button id="addTile">➕ אריח חדש</button>
@@ -222,6 +325,7 @@
 
 <script src="search.js"></script>
 <script src="files.js"></script>
+<script src="apps.js"></script>
 <script>
 const CITIES = {
   'תל אביב':[32.08,34.78],'ירושלים':[31.77,35.21],'חיפה':[32.79,34.99],'באר שבע':[31.25,34.79],
@@ -230,15 +334,18 @@ const CITIES = {
 };
 
 const DEFAULTS = {
-  name:'', helper:'מתן', phone:'', scale:'1.2', city:'תל אביב',
+  name:'', helper:'מתן', phone:'', scale:'1.2', city:'תל אביב', frameMin:'10',
   tiles:[
-    {ic:'📁', lb:'הקבצים שלי', url:'app:files', c:'#0f9d8a'},
-    {ic:'💬', lb:'וואטסאפ',  url:'https://web.whatsapp.com',     c:'#25a35a'},
-    {ic:'▶️', lb:'יוטיוב',    url:'https://www.youtube.com',      c:'#e02424'},
-    {ic:'📰', lb:'חדשות',    url:'https://www.ynet.co.il',       c:'#2b59c3'},
-    {ic:'🖼️', lb:'תמונות',   url:'app:files:image',              c:'#e8a317'},
-    {ic:'✉️', lb:'מיילים',   url:'https://mail.google.com',      c:'#7b3fbf'},
-    {ic:'🎵', lb:'שירים',    url:'https://www.youtube.com/results?search_query=שירים+ישראליים+נוסטלגיה', c:'#d1495b'}
+    {ic:'📁', lb:'הקבצים שלי', url:'app:files',                 c:'#0f9d8a'},
+    {ic:'👨‍👩‍👧', lb:'המשפחה',  url:'app:people',                c:'#e76f51'},
+    {ic:'💬', lb:'וואטסאפ',    url:'https://web.whatsapp.com',  c:'#25a35a'},
+    {ic:'▶️', lb:'יוטיוב',      url:'https://www.youtube.com',   c:'#e02424'},
+    {ic:'⏰', lb:'תזכורות',    url:'app:reminders',             c:'#7b3fbf'},
+    {ic:'🖼️', lb:'תמונות',     url:'app:files:image',           c:'#e8a317'},
+    {ic:'📝', lb:'פתקים',      url:'app:notes',                 c:'#d4a017'},
+    {ic:'📰', lb:'חדשות',      url:'https://www.ynet.co.il',    c:'#2b59c3'},
+    {ic:'🧮', lb:'מחשבון',     url:'app:calc',                  c:'#495057'},
+    {ic:'🎵', lb:'שירים',      url:'https://www.youtube.com/results?search_query=שירים+ישראליים+נוסטלגיה', c:'#d1495b'}
   ]
 };
 
@@ -266,7 +373,8 @@ function openUrl(url){
 function render(){
   document.documentElement.style.setProperty('--scale', cfg.scale);
   const grid=$('#grid'); grid.innerHTML='';
-  const n=cfg.tiles.length; grid.style.setProperty('--cols', n<=4?Math.max(n,1):n<=6?3:4);
+  const n=cfg.tiles.length; grid.style.setProperty('--cols', n<=4?Math.max(n,1):n<=6?3:n<=8?4:5);
+  grid.classList.toggle('dense', n>6);
   cfg.tiles.forEach(t=>{
     const b=document.createElement('button');
     b.className='tile'; b.style.background=t.c;
@@ -277,6 +385,7 @@ function render(){
       // מונע פתיחה של הרבה חלונות מלחיצה כפולה
       b.classList.add('busy'); setTimeout(()=>b.classList.remove('busy'),2500);
       if(t.url.startsWith('app:files')){ FILES.open(t.url.split(':')[2]||'all'); return; }
+      if(t.url.startsWith('app:')){ APPS.open(t.url.slice(4)); return; }
       toast('פותחת את ' + t.lb + '...');
       openUrl(t.url);
     };
@@ -350,7 +459,7 @@ function openSettings(){
   $('#sName').value=draft.name; $('#sHelper').value=draft.helper; $('#sPhone').value=draft.phone;
   $('#sScale').value=draft.scale;
   $('#sCity').innerHTML=Object.keys(CITIES).map(c=>`<option>${c}</option>`).join('');
-  $('#sCity').value=draft.city;
+  $('#sCity').value=draft.city; $('#sFrame').value=draft.frameMin;
   drawTiles(); $('#setModal').classList.add('open');
 }
 function drawTiles(){
@@ -369,14 +478,40 @@ function drawTiles(){
 $('#addTile').onclick=()=>{ draft.tiles.push({ic:'⭐',lb:'חדש',url:'https://',c:'#3a86ff'}); drawTiles(); };
 $('#saveSet').onclick=()=>{
   draft.name=$('#sName').value.trim(); draft.helper=$('#sHelper').value.trim();
-  draft.phone=$('#sPhone').value.replace(/\D/g,''); draft.scale=$('#sScale').value; draft.city=$('#sCity').value;
-  cfg=draft; save(); render(); $('#setModal').classList.remove('open'); toast('נשמר ✅');
+  draft.phone=$('#sPhone').value.replace(/\D/g,''); draft.scale=$('#sScale').value; draft.city=$('#sCity').value; draft.frameMin=$('#sFrame').value;
+  cfg=draft; save(); render(); FRAME.reset(); $('#setModal').classList.remove('open'); toast('נשמר ✅');
 };
 $('#resetSet').onclick=()=>{ if(confirm('לאפס הכל לברירת המחדל?')){ localStorage.removeItem('savta-cfg'); cfg=load(); render(); $('#setModal').classList.remove('open'); } };
 
 $('#sFolder').onclick=()=>FILES.connect();
+$('#sNotif').onclick=async()=>{
+  if(!('Notification' in window)) return toast('הדפדפן לא תומך בהתראות');
+  const p=await Notification.requestPermission();
+  toast(p==='granted'?'התראות מופעלות ✅':'ההתראות לא אושרו');
+  if(p==='granted') new Notification('👵 המחשב של סבתא',{body:'ככה תיראה תזכורת'});
+};
+$('#sExport').onclick=()=>{
+  const blob=new Blob([JSON.stringify({v:1,cfg,data:APPS.data},null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='savta-backup.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('#sImport').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const j=JSON.parse(await f.text());
+    if(!j.cfg||!j.data) throw 0;
+    if(!confirm('לטעון את הגיבוי? זה יחליף את ההגדרות, האנשים, התזכורות והפתקים במחשב הזה')) return;
+    cfg=Object.assign(structuredClone(DEFAULTS), j.cfg); save(); APPS.data=j.data;
+    render(); APPS.homeBar(); $('#setModal').classList.remove('open'); toast('הגיבוי נטען ✅');
+  }catch{ toast('הקובץ הזה לא גיבוי תקין'); }
+  e.target.value='';
+};
 FILES.init({demo:new URLSearchParams(location.search).has('demo')});
+APPS.init();
+FRAME.init();
 render();
+// עבודה בלי אינטרנט
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
