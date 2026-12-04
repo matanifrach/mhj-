@@ -566,6 +566,17 @@
   .ws:hover{border-color:var(--terra)}
   @media(max-width:800px){.ws-media{height:76px}.ws-media::after{font-size:.66rem;bottom:10px;left:12px}.ws-media::before{inset:auto 12px 12px 12px}}
   @media(prefers-reduced-motion:reduce){.hero-shade{display:none}}
+  .menu a{white-space:nowrap}
+  /* faq */
+  .faq-list{max-width:760px;margin:0 auto;border-top:1.5px solid var(--ink)}
+  .faq-list details{border-bottom:1px solid var(--line)}
+  .faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:20px 4px;font-weight:800;font-size:1.08rem}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--terra)}
+  .faq-list details[open] summary::after{content:"−"}
+  .faq-list p{color:var(--muted);padding:0 4px 20px}
+  .faq-list a,.faq-more a{color:var(--terra-dark);text-decoration:underline}
+  .faq-more{text-align:center;margin-top:24px}
 </style>
 </head>
 <body>
@@ -612,6 +623,7 @@
       <li><a href="#forwho">למי זה מתאים</a></li>
       <li><a href="#about">עליי</a></li>
       <li><a href="#reviews">ביקורות</a></li>
+      <li><a href="#faq">שאלות</a></li>
       <li><a href="#contact">צרו קשר</a></li>
     </ul>
     <a href="#top" class="brand"><strong>לילך יונגר</strong><span>סטודיו לקרמיקה ויצירה</span></a>
@@ -723,24 +735,45 @@
     </div>
   </section>
 
-  <section class="forwho" id="forwho">
+  <!-- SERVICES -->
+  <section id="forwho">
     <div class="wrap">
-      <div class="head center reveal">
-        <span class="kicker">למי זה מתאים</span>
-        <h2 class="h2">כנראה שגם לכם</h2>
-        <p class="lead">הסדנאות שלי מתאימות להרבה יותר אנשים ממה שחושבים. הנה חלק מהם:</p>
+      <div class="services-head">
+        <div class="reveal">
+          <span class="kicker">למי זה מתאים</span>
+          <h2 class="h2">סדנאות שנבנות סביבכם</h2>
+        </div>
+        <p class="lead reveal d1">כל מפגש נבנה בהתאם לאנשים שבחדר, לגילאים ולמה שמעסיק אתכם עכשיו.</p>
       </div>
-      <ul class="aud-grid">
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-family"/></svg></span><div><h3>משפחות</h3><p>מפגש יצירה לכל המשפחה, לכל הדורות, מהצעירים ועד סבא וסבתא.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></span><div><h3>ימי הולדת</h3><p>מפגש שכולו מוקדש לחוגג או לחוגגת, עם סיפורים, זיכרונות ואלבום שנשאר לתמיד.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>בר ובת מצווה</h3><p>דרך משמעותית ויצירתית לציין את הרגע, יחד עם המשפחה.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg></span><div><h3>צוותים וחברות</h3><p>ימי גיבוש וערבי צוות שבהם עובדים יחד בחומר, ולא רק סביב שולחן.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><div><h3>מורים ומוסדות חינוך</h3><p>מסיבות סיום וערבים לצוותים חינוכיים. כבר הנחיתי סדנה ל-70 מורים.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-crowd"/></svg></span><div><h3>קבוצות גדולות</h3><p>גם לקבוצות גדולות, אני מגיעה עם כל הציוד והחומרים.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-hands"/></svg></span><div><h3>אמהות וקבוצות תמיכה</h3><p>קבוצות שמשלבות יצירה ותמיכה, כמו לאמהות לילדים עם צרכים מיוחדים.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><div><h3>מטפלים ואנשי מקצוע</h3><p>סדנאות התפתחות אישית דרך מפגש יצירתי בחומר.</p></div></li>
-        <li class="aud reveal"><span class="aud-ic"><svg class="icon" aria-hidden="true"><use href="#i-couple"/></svg></span><div><h3>זוגות ומשפחות בטיפול</h3><p>טיפול זוגי ומשפחתי, עם אפשרות לשלב יצירה בתהליך.</p></div></li>
-      </ul>
+      <div class="svc-list">
+        <article class="svc reveal">
+          <span class="svc-num">01</span>
+          <h3>סדנאות משפחתיות לאירועים</h3>
+          <div class="svc-body">
+            <p>ימי הולדת וחגיגות משפחתיות, לכל הדורות, מהצעירים ועד סבא וסבתא. הערב מתחלק לחלק חווייתי שמוקדש כולו לחוגג או לחוגגת, ולחלק יצירתי שבו כולם מכינים כלים מקרמיקה. כל אחד יוצא הביתה עם מזכרת אמיתית מהערב.</p>
+            <ul class="tags"><li>ימי הולדת</li><li>אירועים משפחתיים</li><li>בר ובת מצווה</li></ul>
+          </div>
+          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+        </article>
+        <article class="svc reveal">
+          <span class="svc-num">02</span>
+          <h3>סדנאות קרמיקה לקבוצות וצוותים</h3>
+          <div class="svc-body">
+            <p>מסיבות סיום, ימי גיבוש וערבי צוות, גם למורים ולמוסדות חינוך (כבר הנחיתי סדנה ל-70 מורים). אני מגיעה עם כל הציוד והחומרים, גם לקבוצות גדולות, ומלווה כל משתתף ומשתתפת עד לתוצר מוגמר.</p>
+            <ul class="tags"><li>גיבוש צוותים</li><li>מסיבות סיום</li><li>קבוצות גדולות</li></ul>
+          </div>
+          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+        </article>
+        <article class="svc reveal">
+          <span class="svc-num">03</span>
+          <h3>טיפול וקבוצות תמיכה</h3>
+          <div class="svc-body">
+            <p>טיפול משפחתי וקבוצות שמשלבות יצירה בחומר ותמיכה, כמו קורס קדרות ותמיכה לאמהות לילדים עם צרכים מיוחדים. מרחב בטוח, חם ומכיל. יש גם סדנאות התפתחות אישית למטפלים ולאנשי מקצוע.</p>
+            <ul class="tags"><li>טיפול משפחתי</li><li>טיפול זוגי</li><li>קבוצות תמיכה</li></ul>
+          </div>
+          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%90%D7%95%20%D7%A2%D7%9C%20%D7%A7%D7%91%D7%95%D7%A6%D7%95%D7%AA%20%D7%94%D7%AA%D7%9E%D7%99%D7%9B%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
+        </article>
+      </div>
       <div class="noexp reveal">
         <strong>לא צריך שום ניסיון ביצירה.</strong>
         <span>אני מסבירה, מדגימה ומלווה כל אחד ואחת עד לתוצר מוגמר.</span>
@@ -776,48 +809,6 @@
           <li><svg class="icon" aria-hidden="true"><use href="#i-brush"/></svg>מטפלת בהבעה ויצירה (M.A)</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>מתמחה בטיפול זוגי ומשפחתי באוניברסיטת תל אביב</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="wrap">
-      <div class="services-head">
-        <div class="reveal">
-          <span class="kicker">מה אני מציעה</span>
-          <h2 class="h2">סדנאות שנבנות סביבכם</h2>
-        </div>
-        <p class="lead reveal d1">כל מפגש נבנה בהתאם לאנשים שבחדר, לגילאים ולמה שמעסיק אתכם עכשיו.</p>
-      </div>
-      <div class="svc-list">
-        <article class="svc reveal">
-          <span class="svc-num">01</span>
-          <h3>סדנאות משפחתיות לאירועים</h3>
-          <div class="svc-body">
-            <p>ימי הולדת וחגיגות משפחתיות. הערב מתחלק לחלק חווייתי שמוקדש כולו לחוגג או לחוגגת, ולחלק יצירתי שבו כולם מכינים כלים מקרמיקה. כל אחד יוצא הביתה עם מזכרת אמיתית מהערב.</p>
-            <ul class="tags"><li>ימי הולדת</li><li>אירועים משפחתיים</li><li>בר ובת מצווה</li></ul>
-          </div>
-          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
-        </article>
-        <article class="svc reveal">
-          <span class="svc-num">02</span>
-          <h3>סדנאות קרמיקה לקבוצות וצוותים</h3>
-          <div class="svc-body">
-            <p>מסיבות סיום, ימי גיבוש וערבי צוות. אני מגיעה עם כל הציוד והחומרים, גם לקבוצות גדולות, ומלווה כל משתתף ומשתתפת עד לתוצר מוגמר.</p>
-            <ul class="tags"><li>גיבוש צוותים</li><li>מסיבות סיום</li><li>קבוצות גדולות</li></ul>
-          </div>
-          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
-        </article>
-        <article class="svc reveal">
-          <span class="svc-num">03</span>
-          <h3>טיפול וקבוצות תמיכה</h3>
-          <div class="svc-body">
-            <p>טיפול משפחתי וקבוצות שמשלבות יצירה בחומר ותמיכה, כמו קורס קדרות ותמיכה לאמהות לילדים עם צרכים מיוחדים. מרחב בטוח, חם ומכיל.</p>
-            <ul class="tags"><li>טיפול משפחתי</li><li>טיפול זוגי</li><li>קבוצות תמיכה</li></ul>
-          </div>
-          <a class="link-arrow" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20%D7%90%D7%95%20%D7%A2%D7%9C%20%D7%A7%D7%91%D7%95%D7%A6%D7%95%D7%AA%20%D7%94%D7%AA%D7%9E%D7%99%D7%9B%D7%94" target="_blank" rel="noopener">לפרטים<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
-        </article>
       </div>
     </div>
   </section>
@@ -888,6 +879,26 @@
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="kicker">טוב לדעת</span>
+        <h2 class="h2">שאלות נפוצות</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>צריך ניסיון קודם ביצירה?</summary><p>לא צריך שום ניסיון. אני מסבירה, מדגימה ומלווה כל אחד ואחת עד לתוצר מוגמר.</p></details>
+        <details><summary>כמה אנשים אפשר להביא?</summary><p>אני מנחה גם קבוצות גדולות, וכבר הנחיתי סדנה ל-70 מורים. ספרו לי כמה אתם, ונבנה את המפגש בהתאם.</p></details>
+        <details><summary>לאילו גילאים זה מתאים?</summary><p>הסדנאות המשפחתיות מתאימות לכל הדורות, מהצעירים ועד סבא וסבתא. אם יש ילדים קטנים, כתבו לי את הגילאים.</p></details>
+        <details><summary>את מגיעה גם אלינו?</summary><p>כן. אפשר להיפגש בסטודיו בתל אביב, סמוך לכיכר רבין, או אצלכם. לקבוצות אני מגיעה עם כל הציוד והחומרים.</p></details>
+        <details><summary>איך מזמינים?</summary><p>לוחצים על "להזמנת מקום" וממלאים פרטים ותאריך מועדף. אני מאשרת את התאריך ושולחת קישור לתשלום מקדמה, והיתרה משולמת ביום הסדנה.</p></details>
+        <details><summary>אפשר להזמין סדנה כמתנה?</summary><p>כן. בטופס ההזמנה מסמנים שזו מתנה וכותבים למי היא.</p></details>
+        <details><summary>מה קורה אם צריך לבטל?</summary><p>כל הפרטים נמצאים ב<a href="cancellation.html">מדיניות הביטולים</a>.</p></details>
+      </div>
+      <p class="faq-more">יש שאלה אחרת? <a href="https://wa.me/972559500750" target="_blank" rel="noopener">כתבו לי בוואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a></p>
+    </div>
+  </section>
+
   <!-- CTA BAND -->
   <div class="band">
     <div class="wrap">
@@ -947,7 +958,7 @@
       </div>
       <div>
         <h2 class="fh">ניווט</h2>
-        <ul><li><a href="#forwho">למי זה מתאים</a></li><li><a href="#about">עליי</a></li><li><a href="#services">סדנאות</a></li><li><a href="#how">איך מתחילים</a></li><li><a href="#reviews">ביקורות</a></li></ul>
+        <ul><li><a href="#forwho">למי זה מתאים</a></li><li><a href="#about">עליי</a></li><li><a href="#workshops">סדנאות</a></li><li><a href="#how">איך מתחילים</a></li><li><a href="#reviews">ביקורות</a></li><li><a href="#faq">שאלות נפוצות</a></li></ul>
       </div>
       <div>
         <h2 class="fh">יצירת קשר</h2>
