@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המחשב של סבתא</title>
+<style>
+  :root{
+    --scale:1;
+    --bg:#fbf6ee;--card:#ffffff;--text:#1d1d1f;--muted:#5a5a66;--line:#e6dccb;
+    --help:#d62828;--focus:#1a73e8;
+  }
+  *{box-sizing:border-box}
+  html{font-size:calc(20px * var(--scale))}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;display:flex;flex-direction:column;
+    user-select:none}
+  .wrap{width:100%;max-width:1400px;margin:0 auto;padding:1.2rem 1.6rem;flex:1;display:flex;flex-direction:column;gap:1.2rem}
+
+  /* כותרת: ברכה, שעה, תאריך, מזג אוויר */
+  header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  .greet{font-size:2.4rem;font-weight:800;margin:0}
+  .date{font-size:1.3rem;color:var(--muted);margin-top:.3rem}
+  .side{display:flex;align-items:center;gap:1.4rem}
+  .clock{font-size:3.6rem;font-weight:800;letter-spacing:.05em;direction:ltr}
+  .weather{font-size:1.5rem;text-align:center;line-height:1.3}
+  .weather b{font-size:2rem;display:block}
+
+  /* חיפוש */
+  form.search{display:flex;gap:.8rem}
+  form.search input{flex:1;font:inherit;font-size:1.5rem;padding:.9rem 1.2rem;border-radius:1rem;
+    border:3px solid var(--line);background:#fff;user-select:text}
+  form.search input:focus{outline:none;border-color:var(--focus)}
+  form.search button{font:inherit;font-size:1.5rem;font-weight:700;padding:0 1.8rem;border-radius:1rem;border:0;
+    background:var(--focus);color:#fff;cursor:pointer}
+
+  /* אריחים */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;flex:1}
+  .tile{border:0;border-radius:1.6rem;padding:1.2rem;cursor:pointer;color:#fff;font:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:11rem;
+    box-shadow:0 .4rem 0 rgba(0,0,0,.18),0 .6rem 1.4rem rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
+  .tile:hover,.tile:focus-visible{transform:translateY(-.25rem) scale(1.02);outline:.35rem solid var(--focus);outline-offset:.25rem}
+  .tile:active{transform:translateY(.2rem);box-shadow:0 .1rem 0 rgba(0,0,0,.2)}
+  .tile .ic{font-size:4.2rem;line-height:1}
+  .tile .lb{font-size:2rem;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+  .tile.busy{opacity:.6;pointer-events:none}
+
+  /* כפתור עזרה */
+  .help{border:0;border-radius:1.4rem;background:var(--help);color:#fff;font:inherit;font-size:2rem;font-weight:800;
+    padding:1.1rem;cursor:pointer;box-shadow:0 .4rem 0 #8f1b1b}
+  .help:hover,.help:focus-visible{outline:.35rem solid var(--focus);outline-offset:.25rem}
+
+  /* הודעה גדולה */
+  .toast{position:fixed;inset:auto 0 2rem 0;margin:auto;width:max-content;max-width:90vw;background:#1d1d1f;color:#fff;
+    font-size:1.8rem;font-weight:700;padding:1rem 2rem;border-radius:1.2rem;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1}
+
+  /* חלון */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:1rem;z-index:10}
+  .modal.open{display:flex}
+  .box{background:#fff;border-radius:1.4rem;padding:1.6rem;max-width:44rem;width:100%;max-height:92vh;overflow:auto}
+  .box h2{margin-top:0;font-size:2rem}
+  .box p{font-size:1.6rem;line-height:1.5}
+  .big-btn{font:inherit;font-size:1.6rem;font-weight:700;border:0;border-radius:1rem;padding:.8rem 1.6rem;cursor:pointer;background:var(--focus);color:#fff}
+
+  /* הגדרות (בשביל הנכד) */
+  .gear{position:fixed;bottom:.6rem;left:.6rem;width:2.2rem;height:2.2rem;border-radius:50%;border:0;background:transparent;
+    color:#c9bda8;font-size:1.3rem;cursor:pointer}
+  .gear .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--focus);transform:scale(0);transition:transform 3s linear}
+  .gear.holding .ring{transform:scale(1)}
+  .settings{font-size:16px}
+  .settings h2{font-size:24px}
+  .settings label{display:block;margin:.6em 0 .2em;font-weight:600}
+  .settings input,.settings select{font:inherit;padding:.45em .6em;border:1px solid #ccc;border-radius:.5em;width:100%;user-select:text}
+  .settings .row{display:grid;grid-template-columns:3.5em 1fr 2fr 3.5em 2.4em 2.4em 2.4em;gap:.4em;align-items:center;margin-bottom:.4em}
+  .settings .row input[type=color]{padding:0;height:2.2em}
+  .settings .row button,.settings .actions button{font:inherit;border:1px solid #ccc;background:#f3f3f3;border-radius:.5em;padding:.4em .6em;cursor:pointer}
+  .settings .actions{display:flex;gap:.5em;flex-wrap:wrap;margin-top:1em}
+  .settings .actions .primary{background:var(--focus);color:#fff;border-color:var(--focus)}
+  .settings .hint{color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 class="greet" id="greet">שלום</h1>
+      <div class="date" id="date"></div>
+    </div>
+    <div class="side">
+      <div class="weather" id="weather" hidden></div>
+      <div class="clock" id="clock">--:--</div>
+    </div>
+  </header>
+
+  <form class="search" id="search">
+    <input id="q" type="search" placeholder="מה תרצי לחפש? כתבי כאן..." autocomplete="off">
+    <button type="submit">🔍 חפשי</button>
+  </form>
+
+  <main class="grid" id="grid"></main>
+
+  <button class="help" id="help">🆘 צריכה עזרה? לחצי כאן</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="helpModal">
+  <div class="box">
+    <h2 id="helpTitle">עזרה</h2>
+    <p id="helpText"></p>
+    <button class="big-btn" data-close>סגירה</button>
+  </div>
+</div>
+
+<button class="gear" id="gear" title="הגדרות (לחיצה ארוכה)">⚙<span class="ring"></span></button>
+
+<div class="modal" id="setModal">
+  <div class="box settings">
+    <h2>⚙ הגדרות</h2>
+    <label>שם של סבתא (לברכה)</label>
+    <input id="sName" placeholder="למשל: ליאורה">
+    <label>מי עוזר לה (שם)</label>
+    <input id="sHelper" placeholder="מתן">
+    <label>טלפון של העוזר לוואטסאפ (בינלאומי, בלי + ובלי 0 בהתחלה, למשל 9725XXXXXXXX)</label>
+    <input id="sPhone" inputmode="numeric" placeholder="ריק = רק הודעה על המסך">
+    <label>גודל טקסט</label>
+    <select id="sScale">
+      <option value="0.85">קטן</option><option value="1">רגיל</option>
+      <option value="1.1">בינוני</option><option value="1.2">גדול</option><option value="1.3">ענק</option>
+    </select>
+    <label>מזג אוויר - עיר</label>
+    <select id="sCity"></select>
+
+    <h2 style="margin-top:1em">אריחים</h2>
+    <div class="hint">אימוג'י · שם · קישור · צבע · הזזה למעלה/למטה · מחיקה</div>
+    <div id="tiles"></div>
+    <div class="actions">
+      <button id="addTile">➕ אריח חדש</button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="saveSet">💾 שמירה</button>
+      <button data-close>ביטול</button>
+      <button id="resetSet">↺ איפוס לברירת מחדל</button>
+    </div>
+    <p class="hint">ההגדרות נשמרות רק במחשב הזה (בדפדפן). כדי לפתוח את המסך הזה: לחיצה ארוכה של 3 שניות על גלגל השיניים בפינה.</p>
+  </div>
+</div>
+
+<script>
+const CITIES = {
+  'תל אביב':[32.08,34.78],'ירושלים':[31.77,35.21],'חיפה':[32.79,34.99],'באר שבע':[31.25,34.79],
+  'ראשון לציון':[31.97,34.79],'פתח תקווה':[32.09,34.89],'נתניה':[32.32,34.86],'אשדוד':[31.80,34.65],
+  'חולון':[32.01,34.78],'רמת גן':[32.07,34.82],'הרצליה':[32.16,34.84],'רחובות':[31.89,34.81],'אילת':[29.56,34.95]
+};
+
+const DEFAULTS = {
+  name:'', helper:'מתן', phone:'', scale:'1.2', city:'תל אביב',
+  tiles:[
+    {ic:'💬', lb:'וואטסאפ',  url:'https://web.whatsapp.com',     c:'#25a35a'},
+    {ic:'▶️', lb:'יוטיוב',    url:'https://www.youtube.com',      c:'#e02424'},
+    {ic:'📰', lb:'חדשות',    url:'https://www.ynet.co.il',       c:'#2b59c3'},
+    {ic:'🖼️', lb:'תמונות',   url:'https://photos.google.com',    c:'#e8a317'},
+    {ic:'✉️', lb:'מיילים',   url:'https://mail.google.com',      c:'#7b3fbf'},
+    {ic:'🎵', lb:'שירים',    url:'https://www.youtube.com/results?search_query=שירים+ישראליים+נוסטלגיה', c:'#d1495b'}
+  ]
+};
+
+const $ = s => document.querySelector(s);
+let cfg = load();
+
+function load(){
+  try{ return Object.assign(structuredClone(DEFAULTS), JSON.parse(localStorage.getItem('savta-cfg')||'{}')); }
+  catch{ return structuredClone(DEFAULTS); }
+}
+function save(){ localStorage.setItem('savta-cfg', JSON.stringify(cfg)); }
+
+function toast(msg, ms=2500){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),ms);
+}
+
+function openUrl(url){
+  // חלון חדש: כשסבתא סוגרת אותו היא חוזרת אוטומטית למסך הזה
+  const w = window.open(url,'_blank');
+  if(!w) location.href = url;
+}
+
+/* ---------- ציור המסך ---------- */
+function render(){
+  document.documentElement.style.setProperty('--scale', cfg.scale);
+  const grid=$('#grid'); grid.innerHTML='';
+  cfg.tiles.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='tile'; b.style.background=t.c;
+    b.innerHTML='<span class="ic"></span><span class="lb"></span>';
+    b.querySelector('.ic').textContent=t.ic;
+    b.querySelector('.lb').textContent=t.lb;
+    b.onclick=()=>{
+      // מונע פתיחה של הרבה חלונות מלחיצה כפולה
+      b.classList.add('busy'); setTimeout(()=>b.classList.remove('busy'),2500);
+      toast('פותחת את ' + t.lb + '...');
+      openUrl(t.url);
+    };
+    grid.appendChild(b);
+  });
+  tick(); weather();
+}
+
+/* ---------- שעה, תאריך, ברכה ---------- */
+function tick(){
+  const d=new Date(), h=d.getHours();
+  $('#clock').textContent=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+  const part = h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+  $('#greet').textContent = part + (cfg.name ? ' ' + cfg.name : '') + ' ❤️';
+  const greg=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let heb=''; try{ heb=d.toLocaleDateString('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}); }catch{}
+  $('#date').textContent = greg + (heb ? ' · ' + heb : '');
+}
+setInterval(tick, 10000);
+
+/* ---------- מזג אוויר (Open-Meteo, בלי מפתח) ---------- */
+const WX = c => c===0?['☀️','שמשי']:c<=2?['🌤️','מעונן חלקית']:c===3?['☁️','מעונן']:c<=48?['🌫️','ערפל']:
+  c<=67?['🌧️','גשם']:c<=77?['❄️','שלג']:c<=82?['🌦️','ממטרים']:['⛈️','סופת רעמים'];
+async function weather(){
+  const [lat,lon]=CITIES[cfg.city]||CITIES['תל אביב'];
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);
+    const j=await r.json(); const [ic,txt]=WX(j.current.weather_code);
+    const el=$('#weather'); el.hidden=false;
+    el.innerHTML=`<b>${ic} ${Math.round(j.current.temperature_2m)}°</b>${txt}`;
+  }catch{ $('#weather').hidden=true; }
+}
+setInterval(weather, 30*60*1000);
+
+/* ---------- חיפוש ---------- */
+$('#search').onsubmit=e=>{
+  e.preventDefault(); const q=$('#q').value.trim();
+  if(!q){ toast('קודם כתבי מה לחפש 🙂'); $('#q').focus(); return; }
+  openUrl('https://www.google.com/search?q='+encodeURIComponent(q)); $('#q').value='';
+};
+
+/* ---------- עזרה ---------- */
+$('#help').onclick=()=>{
+  const name=cfg.helper||'הנכד';
+  if(cfg.phone){
+    toast('פותחת הודעה ל' + name + '...');
+    openUrl('https://wa.me/'+cfg.phone+'?text='+encodeURIComponent('היי ' + name + ', אני צריכה עזרה עם המחשב 🙏'));
+  }else{
+    $('#helpTitle').textContent='הכל בסדר, לא לדאוג ❤️';
+    $('#helpText').textContent='תתקשרי ל' + name + ' והוא יעזור לך. אפשר גם פשוט לסגור את החלון עם ה-X האדום למעלה ולחזור לכאן.';
+    $('#helpModal').classList.add('open');
+  }
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
+
+/* ---------- הגדרות: לחיצה ארוכה של 3 שניות ---------- */
+const gear=$('#gear'); let holdT;
+const startHold=e=>{ e.preventDefault(); gear.classList.add('holding'); holdT=setTimeout(()=>{ gear.classList.remove('holding'); openSettings(); },3000); };
+const endHold=()=>{ gear.classList.remove('holding'); clearTimeout(holdT); };
+gear.addEventListener('pointerdown',startHold);
+['pointerup','pointerleave','pointercancel'].forEach(ev=>gear.addEventListener(ev,endHold));
+if(new URLSearchParams(location.search).has('edit')) setTimeout(openSettings,100);
+
+let draft;
+function openSettings(){
+  draft=structuredClone(cfg);
+  $('#sName').value=draft.name; $('#sHelper').value=draft.helper; $('#sPhone').value=draft.phone;
+  $('#sScale').value=draft.scale;
+  $('#sCity').innerHTML=Object.keys(CITIES).map(c=>`<option>${c}</option>`).join('');
+  $('#sCity').value=draft.city;
+  drawTiles(); $('#setModal').classList.add('open');
+}
+function drawTiles(){
+  const box=$('#tiles'); box.innerHTML='';
+  draft.tiles.forEach((t,i)=>{
+    const r=document.createElement('div'); r.className='row';
+    r.innerHTML=`<input value="" data-k="ic"><input data-k="lb"><input data-k="url" dir="ltr"><input type="color" data-k="c">
+      <button data-a="up">▲</button><button data-a="down">▼</button><button data-a="del">🗑</button>`;
+    r.querySelectorAll('input').forEach(inp=>{ inp.value=t[inp.dataset.k]; inp.oninput=()=>t[inp.dataset.k]=inp.value; });
+    r.querySelector('[data-a=up]').onclick=()=>{ if(i>0){ [draft.tiles[i-1],draft.tiles[i]]=[draft.tiles[i],draft.tiles[i-1]]; drawTiles(); } };
+    r.querySelector('[data-a=down]').onclick=()=>{ if(i<draft.tiles.length-1){ [draft.tiles[i+1],draft.tiles[i]]=[draft.tiles[i],draft.tiles[i+1]]; drawTiles(); } };
+    r.querySelector('[data-a=del]').onclick=()=>{ draft.tiles.splice(i,1); drawTiles(); };
+    box.appendChild(r);
+  });
+}
+$('#addTile').onclick=()=>{ draft.tiles.push({ic:'⭐',lb:'חדש',url:'https://',c:'#3a86ff'}); drawTiles(); };
+$('#saveSet').onclick=()=>{
+  draft.name=$('#sName').value.trim(); draft.helper=$('#sHelper').value.trim();
+  draft.phone=$('#sPhone').value.replace(/\D/g,''); draft.scale=$('#sScale').value; draft.city=$('#sCity').value;
+  cfg=draft; save(); render(); $('#setModal').classList.remove('open'); toast('נשמר ✅');
+};
+$('#resetSet').onclick=()=>{ if(confirm('לאפס הכל לברירת המחדל?')){ localStorage.removeItem('savta-cfg'); cfg=load(); render(); $('#setModal').classList.remove('open'); } };
+
+render();
+</script>
+</body>
+</html>
