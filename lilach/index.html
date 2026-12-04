@@ -13,6 +13,13 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="לילך יונגר | סטודיו לקרמיקה ויצירה בתל אביב">
 <meta property="og:description" content="סדנאות קרמיקה ויצירה לאירועים, למשפחות ולצוותים, וטיפול משפחתי.">
+<meta property="og:url" content="https://lilach-yunger.netlify.app/">
+<meta property="og:image" content="https://lilach-yunger.netlify.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="לילך יונגר - סטודיו לקרמיקה ויצירה בתל אביב">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c8664a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fbf6ef' font-family='serif' font-weight='700'%3E%D7%9C%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Assistant-300-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/FrankRuhlLibre-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,6 +121,7 @@
   .stars{color:#b07a08;letter-spacing:2px}
   .arch{position:relative;justify-self:center;width:min(440px,100%)}
   .arch-img{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(43,38,34,.45)}
+  .arch-img picture{display:contents}
   .arch-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
   .arch:hover .arch-img img{transform:scale(1.08)}
   .arch::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1.5px solid var(--terra);border-radius:999px 999px 24px 24px;opacity:.35;z-index:-1}
@@ -324,6 +332,25 @@
   html.nm *,html.nm *::before,html.nm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   html.nm .js .reveal,html.nm .reveal{opacity:1!important;transform:none!important}
 
+  /* MOBILE BAR */
+  .mbar{display:none}
+  @media(max-width:700px){
+    .mbar{display:grid;grid-template-columns:1.3fr 1fr 1fr;position:fixed;bottom:0;right:0;left:0;z-index:50;background:rgba(255,253,249,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -10px 30px -18px rgba(0,0,0,.25)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:700;font-size:.95rem;padding:11px 6px;border-radius:12px;color:var(--ink);background:var(--sand)}
+    .mbar a.mbar-wa{background:#17753f;color:#fff}
+    .mbar .icon{width:20px;height:20px}
+    body{padding-bottom:74px}
+    .wa-float{display:none}
+    .a11y-btn{bottom:84px;right:14px;width:46px;height:46px}
+    .a11y-panel{bottom:138px;right:14px}
+  }
+  html.hc .mbar{background:#fff}
+  html.hc .mbar a{background:#000;color:#fff}
+
+  /* ACTIVE NAV */
+  .menu a[aria-current="true"]{color:var(--ink)}
+  .menu a[aria-current="true"]::after{width:100%}
+
   /* REVEAL */
   .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .js .reveal.show{opacity:1;transform:none}
@@ -404,7 +431,7 @@
         </div>
       </div>
       <div class="arch reveal d2">
-        <div class="arch-img"><img src="img/ceramics.jpg" alt="פסלי קרמיקה וכלים בעבודת יד מסדנה של לילך" fetchpriority="high"></div>
+        <div class="arch-img"><picture><source srcset="img/ceramics.webp" type="image/webp"><img width="822" height="548" src="img/ceramics.jpg" alt="פסלי קרמיקה וכלים בעבודת יד מסדנה של לילך" fetchpriority="high"></picture></div>
         <div class="badge"><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>סטודיו בלב תל אביב</strong>סמוך לכיכר רבין</div></div>
       </div>
     </div>
@@ -465,13 +492,13 @@
   <section class="about" id="about">
     <div class="wrap about-grid">
       <figure class="about-photo reveal">
-        <img src="img/group.jpg" alt="משתתפי סדנת קרמיקה עם הכלים שיצרו" loading="lazy">
+        <picture><source srcset="img/group.webp" type="image/webp"><img width="822" height="612" src="img/group.jpg" alt="משתתפי סדנת קרמיקה עם הכלים שיצרו" loading="lazy"></picture>
         <figcaption>סוף סדנה, וכל הכלים שנוצרו בה</figcaption>
       </figure>
       <div class="reveal d1">
         <span class="kicker">קצת עליי</span>
         <div class="about-head">
-          <img class="avatar" src="img/lilach.jpg" alt="לילך יונגר" loading="lazy">
+          <picture><source srcset="img/lilach.webp" type="image/webp"><img width="300" height="300" class="avatar" src="img/lilach.jpg" alt="לילך יונגר" loading="lazy"></picture>
           <h2>נעים להכיר, אני לילך</h2>
         </div>
         <p>יש לי סטודיו שמטרתו לחבר בין אנשים דרך יצירה משותפת ולאפשר הזדמנות להכיר בדרך שונה.</p>
@@ -661,6 +688,12 @@
 <a class="wa-float" id="waFloat" href="https://wa.me/972559500750" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
 </aside>
 
+<nav class="mbar" aria-label="יצירת קשר מהירה">
+  <a href="https://wa.me/972559500750" target="_blank" rel="noopener" class="mbar-wa"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+  <a href="tel:+972559500750"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>חיוג</a>
+  <a href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>פנייה</a>
+</nav>
+
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
 
@@ -723,6 +756,17 @@
     apply();
   });
   apply();
+
+  // highlight current section in menu
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const navIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.removeAttribute('aria-current'));
+    const a = links.find(l => l.getAttribute('href') === '#' + e.target.id);
+    if (a) a.setAttribute('aria-current', 'true');
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(x => navIO.observe(x));
 
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => {
