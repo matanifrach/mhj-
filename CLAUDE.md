@@ -8,6 +8,6 @@
 ## כלל סיום: "תעלה לאוויר"
 כשהמשתמש כותב בדיוק "תעלה לאוויר" (או "deploy"):
 1. בדוק שאין שגיאות קוד קריטיות.
-2. בצע commit לכל השינויים האחרונים בענף `aggressive-scroll-typography`.
-3. בצע git push ל-GitHub, ומזג את השינויים לענף הראשי (`ccr-1f761a7d-k5hodg`, או הענף שמחובר ל-Netlify) כדי שהאתר יתעדכן.
-4. אל תשנה את ענף הגיבוי `ccr-ea20df49-ubtyoi`, והחזר למשתמש את הקישור החי של האתר.
+2. בצע commit + push לכל השינויים האחרונים לענף `aggressive-scroll-typography` ב-GitHub (גיבוי בענן).
+3. העלה את תיקיית `lilach` ישירות לאתר `lilach-yunger` ב-Netlify דרך ה-API או ה-CLI, בדיוק כמו הדיפלוי הקודם (Deploy triggered by upload). אל תמזג לענף הראשי, כי האתר לא מחובר לענף.
+4. החזר למשתמש את הקישור החי של האתר: https://lilach-yunger.netlify.app
