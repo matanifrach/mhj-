@@ -73,7 +73,7 @@
   /* TYPE */
   .kicker{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:700;letter-spacing:.08em;color:var(--terra)}
   .kicker::before{content:"";width:9px;height:2px;background:currentColor}
-  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.01em}
   .h2{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-top:14px}
   .lead{color:var(--muted);font-size:1.15rem;font-weight:300}
 
@@ -87,56 +87,113 @@
   .link-arrow .icon{transition:transform .3s var(--ease)}
   .link-arrow:hover .icon{transform:translateX(-5px)}
 
+  /* ANNOUNCE */
+  .announce{background:var(--espresso);color:var(--cream);font-size:.88rem;font-weight:600;text-align:center;padding:8px 5%;letter-spacing:.02em}
+  .announce p{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .announce .sep{color:#e9a487}
+  @media(max-width:700px){.announce span:not(:first-child){display:none}}
   /* HEADER */
-  header{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s}
-  header.scrolled{background:rgba(251,246,239,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
-  .brand{text-decoration:none;line-height:1.1}
-  .brand strong{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:700}
-  .brand span{font-size:.8rem;color:var(--muted);letter-spacing:.06em}
-  .menu{display:flex;gap:32px;list-style:none}
-  .menu a{text-decoration:none;font-weight:600;font-size:.98rem;color:var(--muted);position:relative;padding:4px 0;transition:color .2s}
+  header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.94);backdrop-filter:blur(10px);transition:box-shadow .3s}
+  header.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(43,38,34,.25)}
+  nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px;gap:20px}
+  .brand{text-decoration:none;line-height:1.1;text-align:center}
+  .brand strong{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;letter-spacing:.01em}
+  .brand span{font-size:.74rem;color:var(--muted);letter-spacing:.14em}
+  .menu{display:flex;gap:28px;list-style:none;justify-self:start}
+  .menu a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted);position:relative;padding:4px 0;transition:color .2s}
   .menu a::after{content:"";position:absolute;right:0;bottom:0;width:0;height:1.5px;background:var(--terra);transition:width .3s var(--ease)}
-  .menu a:hover{color:var(--ink)}
-  .menu a:hover::after{width:100%}
-  .burger{display:none;background:none;border:none;width:44px;height:44px;cursor:pointer;color:var(--ink)}
+  .menu a:hover,.menu a[aria-current]{color:var(--ink)}
+  .menu a:hover::after,.menu a[aria-current]::after{width:100%}
+  .nav-end{justify-self:end}
+  .nav-book{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;transition:background .25s,color .25s}
+  .nav-book:hover{background:var(--ink);color:var(--cream)}
+  .nav-book .icon{width:20px;height:20px}
+  .burger{display:none;background:none;border:none;width:44px;height:44px;cursor:pointer;color:var(--ink);justify-self:start}
   .burger .icon{width:28px;height:28px}
-  @media(max-width:900px){
-    .menu,.nav-cta{display:none}
+  @media(max-width:1100px){
+    .menu{display:none}
     .burger{display:grid;place-items:center}
-    .menu.open{display:flex;flex-direction:column;gap:0;position:absolute;top:80px;right:0;left:0;background:var(--cream);padding:10px 5% 24px;box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}
+    .menu.open{display:flex;flex-direction:column;gap:0;position:absolute;top:78px;right:0;left:0;background:var(--cream);padding:10px 5% 24px;box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}
     .menu.open a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.1rem}
   }
-
+  @media(max-width:600px){
+    nav{height:66px}
+    .menu.open{top:66px}
+    .brand strong{font-size:1.35rem}.brand span{font-size:.68rem}
+    .nav-book{padding:0;width:44px;height:44px;justify-content:center}
+    .nb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  }
   /* HERO */
-  .hero{padding:40px 0 90px;position:relative;background:radial-gradient(ellipse 55% 60% at 22% 40%,#f7dccb 0,rgba(247,220,203,0) 70%),radial-gradient(ellipse 40% 45% at 95% 95%,#e3ebdf 0,rgba(227,235,223,0) 70%)}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
-  .hero h1{font-size:clamp(2.8rem,6.4vw,5rem);margin:22px 0 24px}
-  .hero h1 em{font-style:normal;color:var(--terra);position:relative;white-space:nowrap}
-  .hero h1 em svg{position:absolute;right:0;bottom:-.12em;width:100%;height:.3em;stroke:var(--terra);stroke-width:3;fill:none;opacity:.55}
-  .hero .lead{max-width:500px;margin-bottom:36px}
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-  .trust{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
-  .trust div{font-size:.95rem;color:var(--muted);line-height:1.4}
+  .hero{padding:14px 0 0}
+  .hero-stage{position:relative;width:min(1400px,96%);margin-inline:auto;height:clamp(520px,78vh,760px);border-radius:28px;overflow:hidden;display:flex;align-items:flex-end;background:var(--espresso)}
+  .hero-media,.hero-media picture{position:absolute;inset:0;display:block}
+  .hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover;animation:heroZoom 14s var(--ease) both}
+  @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(36,27,22,.86) 0%,rgba(36,27,22,.62) 42%,rgba(36,27,22,.1) 78%)}
+  .hero-copy{position:relative;z-index:1;padding:clamp(28px,5vw,72px);max-width:660px;color:#fff}
+  .hero-copy .kicker{color:#f3c3ad}
+  .hero h1{font-size:clamp(2.7rem,6vw,4.8rem);font-weight:400;margin:16px 0 18px;color:#fff}
+  .hero .lead{color:#efe4da;max-width:520px;margin-bottom:32px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .btn.light{background:var(--cream);color:var(--terra-dark);box-shadow:none}
+  .btn.light:hover{background:#fff}
+  .btn.ghost-light{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+  .btn.ghost-light:hover{background:rgba(255,255,255,.14)}
+  .trust{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0 10px}
+  .trust li{text-align:center;font-size:.92rem;color:var(--muted);line-height:1.4;padding:4px 10px}
+  .trust li+li{border-right:1px solid var(--line)}
   .trust strong{display:block;color:var(--ink);font-size:1rem}
   .stars{color:#b07a08;letter-spacing:2px}
-  .arch{position:relative;justify-self:center;width:min(440px,100%)}
-  .arch-img{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(43,38,34,.45)}
-  .arch-img picture{display:contents}
-  .arch-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
-  .arch:hover .arch-img img{transform:scale(1.08)}
-  .arch::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1.5px solid var(--terra);border-radius:999px 999px 24px 24px;opacity:.35;z-index:-1}
-  .badge{position:absolute;bottom:34px;right:-34px;background:var(--paper);border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -18px rgba(43,38,34,.35);font-size:.92rem;line-height:1.35}
-  .badge .dot{width:42px;height:42px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--terra)}
-  .badge strong{display:block}
-  @media(max-width:900px){
-    .hero{padding-top:10px}
-    .hero-grid{grid-template-columns:1fr;gap:50px}
-    .arch{order:-1;width:min(320px,82%)}
-    .badge{right:-18px;bottom:20px}
+  @media(max-width:700px){
+    .hero-stage{height:auto;min-height:560px;border-radius:22px}
+    .hero-media::after{background:linear-gradient(0deg,rgba(36,27,22,.92) 0%,rgba(36,27,22,.7) 50%,rgba(36,27,22,.15) 100%)}
+    .hero-ctas .btn{flex:1}
+    .trust{grid-template-columns:1fr 1fr;gap:16px 0}
+    .trust li:nth-child(3){border-right:none}
   }
+  /* WORKSHOPS SHOP */
+  .shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+  .tabs{display:none;gap:8px;flex-wrap:wrap}
+  .js .tabs{display:flex}
+  .tabs button{font:inherit;font-weight:700;font-size:.92rem;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer;transition:all .2s}
+  .tabs button:hover{border-color:var(--ink);color:var(--ink)}
+  .tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .shop-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .ws{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+  .ws:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(58,43,35,.45)}
+  .ws[hidden]{display:none}
+  .ws-media{aspect-ratio:4/3;display:grid;place-items:center;color:var(--terra-dark);position:relative;overflow:hidden}
+  .ws-media .icon{width:62px;height:62px;stroke-width:1.2;transition:transform .5s var(--ease)}
+  .ws:hover .ws-media .icon{transform:scale(1.1) rotate(-4deg)}
+  .ws-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .t1{background:radial-gradient(circle at 30% 30%,#f6e3d4,#ecd2bf)}
+  .t2{background:radial-gradient(circle at 30% 30%,#f3e7d6,#e6d3b8)}
+  .t3{background:radial-gradient(circle at 30% 30%,#e9eee3,#d6e0cf)}
+  .t4{background:radial-gradient(circle at 30% 30%,#f2ddd3,#e2c2b2)}
+  .ws-info{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .ws h3{font-size:1.45rem}
+  .ws-desc{color:var(--muted);font-size:.95rem;line-height:1.55}
+  .ws-price{margin-top:auto;padding-top:8px;font-size:.88rem;color:var(--muted)}
+  .ws-price strong{color:var(--ink);font-size:1rem}
+  .ws-book{width:100%;padding:12px 18px;margin-top:4px}
+  .ws-ask{text-align:center;font-size:.85rem;color:var(--terra-dark);text-underline-offset:3px}
+  @media(max-width:1000px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){
+    .shop-grid{gap:12px}
+    .ws{border-radius:18px}
+    .ws-media .icon{width:44px;height:44px}
+    .ws-info{padding:14px 12px 16px;gap:6px}
+    .ws h3{font-size:1.15rem}
+    .ws-desc{display:none}
+    .ws-price{font-size:.78rem}.ws-price strong{font-size:.9rem;display:block}
+    .ws-price .dot{display:none}
+    .tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+    .tabs button{flex-shrink:0}
+    .ws-book{padding:10px 8px;font-size:.92rem}
+    .ws-ask{font-size:.78rem}
+  }
+  html.hc .ws-media{background:#fff;color:#000}
 
-  /* MARQUEE */
   .marquee{background:var(--espresso);color:var(--cream);overflow:hidden;padding:20px 0;direction:ltr}
   .marquee-track{display:flex;width:max-content;animation:scroll 40s linear infinite}
   .marquee span{font-family:var(--serif);font-size:1.4rem;white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:52px;direction:rtl}
@@ -144,7 +201,8 @@
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   /* SECTIONS */
-  section{padding:110px 0}
+  section{padding:120px 0}
+  .shop{padding-top:90px}
   .head{max-width:640px;margin-bottom:56px}
   .head .lead{margin-top:14px}
   .head.center{margin-inline:auto;text-align:center}
@@ -196,6 +254,7 @@
   html.hc .kind-card{background:#000}
 
   /* ABOUT */
+  .vision{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.35;color:var(--terra-dark);margin:0 0 22px;padding-right:20px;border-right:3px solid var(--terra)}
   .about{background:var(--paper)}
   .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
   .about-photo{position:relative}
@@ -467,45 +526,43 @@
 
 <a class="skip" href="#main">דילוג לתוכן</a>
 
+<aside class="announce" aria-label="הודעות"><p><span>לא צריך שום ניסיון ביצירה</span><span class="sep" aria-hidden="true">✦</span><span>סטודיו בלב תל אביב, ליד כיכר רבין</span><span class="sep" aria-hidden="true">✦</span><span>אפשר להזמין סדנה גם כמתנה</span></p></aside>
 <header id="top">
   <nav class="wrap" aria-label="ניווט ראשי">
-    <a href="#top" class="brand"><strong>לילך יונגר</strong><span>סטודיו לקרמיקה ויצירה</span></a>
+    <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <ul class="menu" id="menu">
+      <li><a href="#workshops">סדנאות</a></li>
       <li><a href="#forwho">למי זה מתאים</a></li>
       <li><a href="#about">עליי</a></li>
-      <li><a href="#services">סדנאות</a></li>
-      <li><a href="#how">איך מתחילים</a></li>
       <li><a href="#reviews">ביקורות</a></li>
       <li><a href="#contact">צרו קשר</a></li>
     </ul>
-    <a class="btn sm nav-cta" href="#contact" data-book="">להזמנת סדנה</a>
-    <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a href="#top" class="brand"><strong>לילך יונגר</strong><span>סטודיו לקרמיקה ויצירה</span></a>
+    <div class="nav-end"><a class="nav-book" href="#contact" data-book=""><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span class="nb-t">להזמנת סדנה</span></a></div>
   </nav>
 </header>
 
 <main id="main">
   <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker reveal">סטודיו לקרמיקה ויצירה · תל אביב</span>
-        <h1 class="reveal d1">מקום של <em>יצירה<svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9C50 3 150 2 198 7"/></svg></em><br>וחיבור אמיתי</h1>
-        <p class="lead reveal d2">סדנאות קרמיקה ויצירה לימי הולדת, לאירועים משפחתיים ולצוותים, וטיפול משפחתי. מפגשים שבהם יוצרים יחד, צוחקים, מתרגשים ומתחברים מחדש.</p>
-        <div class="hero-ctas reveal d3">
-          <a class="btn" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%93%D7%A0%D7%90%D7%95%D7%AA" target="_blank" rel="noopener"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg>לשיחה בוואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>
-          <a class="btn ghost" href="#forwho">למי זה מתאים?</a>
+  <section class="hero" aria-label="פתיחה">
+    <div class="hero-stage">
+      <div class="hero-media"><picture><source srcset="img/ceramics.webp" type="image/webp"><img width="822" height="548" src="img/ceramics.jpg" alt="" fetchpriority="high"></picture></div>
+      <div class="hero-copy">
+        <span class="kicker">סטודיו לקרמיקה ויצירה · תל אביב</span>
+        <h1>מקום של יצירה<br>וחיבור אמיתי</h1>
+        <p class="lead">סדנאות קרמיקה ויצירה לימי הולדת, לאירועים משפחתיים ולצוותים, וטיפול משפחתי. יוצרים יחד, צוחקים, מתרגשים ומתחברים מחדש.</p>
+        <div class="hero-ctas">
+          <a class="btn light" href="#contact" data-book="">להזמנת סדנה</a>
+          <a class="btn ghost-light" href="#workshops">לכל הסדנאות</a>
         </div>
-        <div class="trust reveal d3">
-          <div><strong>בוגרת בצלאל</strong>עיצוב קרמי</div>
-          <div><strong>M.A</strong>טיפול באמצעות אמנויות</div>
-          <div><strong class="stars" role="img" aria-label="דירוג 5 כוכבים">★★★★★</strong>ביקורות בגוגל</div>
-        </div>
-      </div>
-      <div class="arch reveal d2">
-        <div class="arch-img"><picture><source srcset="img/ceramics.webp" type="image/webp"><img width="822" height="548" src="img/ceramics.jpg" alt="פסלי קרמיקה וכלים בעבודת יד מסדנה של לילך" fetchpriority="high"></picture></div>
-        <div class="badge"><span class="dot"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>סטודיו בלב תל אביב</strong>סמוך לכיכר רבין</div></div>
       </div>
     </div>
+    <ul class="wrap trust">
+      <li><strong>בוגרת בצלאל</strong>עיצוב קרמי</li>
+      <li><strong>M.A</strong>טיפול באמצעות אמנויות</li>
+      <li><strong class="stars" role="img" aria-label="דירוג 5 כוכבים">★★★★★</strong>ביקורות בגוגל</li>
+      <li><strong>הזמנה אונליין</strong>בשתי דקות</li>
+    </ul>
   </section>
 
   <!-- MARQUEE -->
@@ -518,6 +575,90 @@
   </div>
 
   <!-- FOR WHOM -->
+  <!-- WORKSHOPS -->
+  <section class="shop" id="workshops">
+    <div class="wrap">
+      <div class="shop-head reveal">
+        <div>
+          <span class="kicker">הסדנאות</span>
+          <h2 class="h2">בוחרים סדנה, משריינים מקום</h2>
+        </div>
+        <div class="tabs" role="group" aria-label="סינון סדנאות">
+          <button type="button" aria-pressed="true" data-f="all">הכול</button>
+          <button type="button" aria-pressed="false" data-f="family">משפחות ואירועים</button>
+          <button type="button" aria-pressed="false" data-f="teams">צוותים</button>
+          <button type="button" aria-pressed="false" data-f="tech">טכניקות</button>
+        </div>
+      </div>
+      <p class="sr-only" id="shopStatus" role="status" aria-live="polite"></p>
+      <ul class="shop-grid">
+        <li class="ws reveal" data-cat="family">
+          <div class="ws-media t1"><svg class="icon" aria-hidden="true"><use href="#i-clay"/></svg></div>
+          <div class="ws-info">
+            <h3>קרמיקה משפחתית</h3><p class="ws-desc">מפגש יצירה בחומר לכל המשפחה, לכל הדורות, מהצעירים ועד סבא וסבתא.</p>
+            <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
+            <a class="btn ws-book" href="#contact" data-book="קרמיקה משפחתית">להזמנת מקום<span class="sr-only">: קרמיקה משפחתית</span></a>
+            <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על קרמיקה משפחתית (נפתח בחלון חדש)</span></a>
+          </div>
+        </li>
+        <li class="ws reveal" data-cat="family">
+          <div class="ws-media t2"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg></div>
+          <div class="ws-info">
+            <h3>יום הולדת</h3><p class="ws-desc">מפגש שכולו מוקדש לחוגג או לחוגגת, עם סיפורים, זיכרונות ואלבום שנשאר לתמיד.</p>
+            <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
+            <a class="btn ws-book" href="#contact" data-book="יום הולדת או אירוע משפחתי">להזמנת מקום<span class="sr-only">: יום הולדת</span></a>
+            <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%99%D7%95%D7%9D%20%D7%94%D7%95%D7%9C%D7%93%D7%AA" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על יום הולדת (נפתח בחלון חדש)</span></a>
+          </div>
+        </li>
+        <li class="ws reveal" data-cat="family">
+          <div class="ws-media t3"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
+          <div class="ws-info">
+            <h3>בר ובת מצווה</h3><p class="ws-desc">דרך משמעותית ויצירתית לציין את הרגע, יחד עם המשפחה.</p>
+            <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
+            <a class="btn ws-book" href="#contact" data-book="בר או בת מצווה">להזמנת מקום<span class="sr-only">: בר ובת מצווה</span></a>
+            <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%91%D7%A8%20%D7%95%D7%91%D7%AA%20%D7%9E%D7%A6%D7%95%D7%95%D7%94" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על בר ובת מצווה (נפתח בחלון חדש)</span></a>
+          </div>
+        </li>
+        <li class="ws reveal" data-cat="teams">
+          <div class="ws-media t4"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg></div>
+          <div class="ws-info">
+            <h3>גיבוש צוות</h3><p class="ws-desc">ימי גיבוש, ערבי צוות ומסיבות סיום. אני מגיעה עם כל הציוד, גם לקבוצות גדולות.</p>
+            <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
+            <a class="btn ws-book" href="#contact" data-book="גיבוש צוות או קבוצה">להזמנת מקום<span class="sr-only">: גיבוש צוות</span></a>
+            <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%92%D7%99%D7%91%D7%95%D7%A9%20%D7%A6%D7%95%D7%95%D7%AA" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על גיבוש צוות (נפתח בחלון חדש)</span></a>
+          </div>
+        </li>
+        <li class="ws reveal" data-cat="tech">
+          <div class="ws-media t3"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+          <div class="ws-info">
+            <h3>סדנה בוטנית</h3>
+            <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
+            <a class="btn ws-book" href="#contact" data-book="סדנה בוטנית">להזמנת מקום<span class="sr-only">: סדנה בוטנית</span></a>
+            <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%91%D7%95%D7%98%D7%A0%D7%99%D7%AA" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על סדנה בוטנית (נפתח בחלון חדש)</span></a>
+          </div>
+        </li>
+        <li class="ws reveal" data-cat="tech">
+          <div class="ws-media t1"><svg class="icon" aria-hidden="true"><use href="#i-swirl"/></svg></div>
+          <div class="ws-info">
+            <h3>מרבלינג</h3>
+            <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
+            <a class="btn ws-book" href="#contact" data-book="מרבלינג">להזמנת מקום<span class="sr-only">: מרבלינג</span></a>
+            <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A8%D7%91%D7%9C%D7%99%D7%A0%D7%92" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על מרבלינג (נפתח בחלון חדש)</span></a>
+          </div>
+        </li>
+        <li class="ws reveal" data-cat="tech">
+          <div class="ws-media t2"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg></div>
+          <div class="ws-info">
+            <h3>סדנת הדפס</h3>
+            <p class="ws-price"><strong>מקדמה ₪300</strong><span class="dot" aria-hidden="true"> · </span>היתרה ביום הסדנה</p>
+            <a class="btn ws-book" href="#contact" data-book="סדנת הדפס">להזמנת מקום<span class="sr-only">: סדנת הדפס</span></a>
+            <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על סדנת הדפס (נפתח בחלון חדש)</span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="forwho" id="forwho">
     <div class="wrap">
       <div class="head center reveal">
@@ -541,16 +682,6 @@
         <span>אני מסבירה, מדגימה ומלווה כל אחד ואחת עד לתוצר מוגמר.</span>
       </div>
 
-      <div class="kinds-head reveal">
-        <h3>סוגי הסדנאות</h3>
-        <p>בוחרים סדנה, ממלאים פרטים ומשריינים מקום. ויש לכם שאלה? אני בוואטסאפ</p>
-      </div>
-      <ul class="kinds">
-        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-clay"/></svg></span><strong>קרמיקה משפחתית</strong><a class="kind-book" href="#contact" data-book="קרמיקה משפחתית">להזמנת מקום<span class="sr-only">: קרמיקה משפחתית</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על קרמיקה משפחתית (נפתח בחלון חדש)</span></a></div></li>
-        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><strong>סדנה בוטנית</strong><a class="kind-book" href="#contact" data-book="סדנה בוטנית">להזמנת מקום<span class="sr-only">: סדנה בוטנית</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%91%D7%95%D7%98%D7%A0%D7%99%D7%AA" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על סדנה בוטנית (נפתח בחלון חדש)</span></a></div></li>
-        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-swirl"/></svg></span><strong>מרבלינג</strong><a class="kind-book" href="#contact" data-book="מרבלינג">להזמנת מקום<span class="sr-only">: מרבלינג</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%9E%D7%A8%D7%91%D7%9C%D7%99%D7%A0%D7%92" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על מרבלינג (נפתח בחלון חדש)</span></a></div></li>
-        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg></span><strong>סדנת הדפס</strong><a class="kind-book" href="#contact" data-book="סדנת הדפס">להזמנת מקום<span class="sr-only">: סדנת הדפס</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על סדנת הדפס (נפתח בחלון חדש)</span></a></div></li>
-      </ul>
 
       <div class="notsure reveal">
         <p><strong>לא מצאתם את עצמכם ברשימה?</strong> כתבו לי מה אתם מחפשים, וכנראה שנמצא את הסדנה שמתאימה בדיוק לכם.</p>
@@ -567,11 +698,12 @@
         <figcaption>סוף סדנה, וכל הכלים שנוצרו בה</figcaption>
       </figure>
       <div class="reveal d1">
-        <span class="kicker">קצת עליי</span>
+        <span class="kicker">החזון שלי</span>
         <div class="about-head">
           <picture><source srcset="img/lilach.webp" type="image/webp"><img width="300" height="300" class="avatar" src="img/lilach.jpg" alt="לילך יונגר" loading="lazy"></picture>
           <h2>נעים להכיר, אני לילך</h2>
         </div>
+        <blockquote class="vision">״חיפשתי אפשרות אחרת למפגש אמיתי, מקרב וחווייתי.״</blockquote>
         <p>יש לי סטודיו שמטרתו לחבר בין אנשים דרך יצירה משותפת ולאפשר הזדמנות להכיר בדרך שונה.</p>
         <p>הסטודיו ממוקם בלב תל אביב, סמוך לכיכר רבין. אזור שבו יש לכאורה אפשרויות רבות למפגשים, אבל הרגשתי שחסרה כאן סביבה טבעית וחיפשתי אפשרות אחרת למפגש אמיתי, מקרב וחווייתי.</p>
         <p>אני מטפלת, יוצרת ומנחת סדנאות יצירה והתפתחות אישית דרך מפגש יצירתי בחומר לצוותים, מטפלים ומשפחות.</p>
@@ -907,6 +1039,15 @@
     const q = b.closest('.quote'), open = q.classList.toggle('clamp');
     b.textContent = open ? 'קראו עוד' : 'הצגת פחות';
     b.setAttribute('aria-expanded', String(!open));
+  }));
+
+  // workshop tabs
+  const tabs = document.querySelectorAll('.tabs button'), wsItems = document.querySelectorAll('.ws'), shopStatus = document.getElementById('shopStatus');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    wsItems.forEach(w => { const show = b.dataset.f === 'all' || w.dataset.cat === b.dataset.f; w.hidden = !show; if (show) { n++; w.classList.add('show'); } });
+    shopStatus.textContent = 'מוצגות ' + n + ' סדנאות';
   }));
 
   // booking drawer
