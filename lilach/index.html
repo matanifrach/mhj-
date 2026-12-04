@@ -424,6 +424,8 @@
   .credit i{font-style:normal;color:#f0b9a0;display:inline-block;animation:beat 1.8s ease-in-out infinite}
   .credit strong{font-weight:800;font-size:.98rem;color:#f6cbb6}
   @keyframes beat{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.3)}}
+  .credit a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(246,203,182,.5);padding:2px 0;transition:text-decoration-color .2s}
+  .credit a:hover{text-decoration-color:#f6cbb6}
   @media(max-width:800px){.copy{padding-bottom:52px}}
   html.nm .credit i{animation:none}
   @media(prefers-reduced-motion:reduce){.credit i{animation:none}}
@@ -979,7 +981,7 @@
     </div>
     <div class="copy">
       <p>© <span id="y"></span> לילך יונגר. כל הזכויות שמורות.</p>
-      <p class="credit"><span>האתר נבנה באהבה <i aria-hidden="true">♥</i> על ידי</span> <strong>מתן יפרח</strong></p>
+      <p class="credit"><span>האתר נבנה באהבה <i aria-hidden="true">♥</i> על ידי</span> <a href="https://matan-yifrach.netlify.app" target="_blank" rel="noopener"><strong>מתן יפרח</strong><span class="sr-only"> (נפתח בחלון חדש)</span></a></p>
     </div>
   </div>
 </footer>
