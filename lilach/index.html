@@ -489,6 +489,36 @@
     .marquee-track{animation:none}
     html{scroll-behavior:auto}
   }
+
+  /* SCROLL EFFECTS */
+  .sprog{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--terra);transform:scaleX(var(--sp,0));transform-origin:100% 50%;pointer-events:none}
+  .js .hero{--hp:0}
+  .js .hero-stage{transform:scale(calc(1 - var(--hp) * .07));border-radius:calc(28px + var(--hp) * 26px);will-change:transform}
+  .js .hero-media{inset:-6% 0;transform:translateY(calc(var(--hp) * 5%))}
+  .js .hero-copy{transform:translateY(calc(var(--hp) * -48px))}
+  .js .ws.reveal,.js .aud.reveal{transform:translateY(40px) scale(.97)}
+  .js .ws.reveal.show,.js .aud.reveal.show{transform:none}
+  .js .ws.reveal.show:hover,.js .aud.reveal.show:hover{transform:translateY(-4px)}
+  .js .timeline{position:relative;--tp:0}
+  .js .timeline::after{content:"";position:absolute;top:0;bottom:0;right:-2.25px;width:3px;border-radius:3px;background:var(--terra);transform:scaleY(var(--tp));transform-origin:50% 0;pointer-events:none}
+  .js .timeline li::before{z-index:1}
+  .js .timeline li.lit::before{background:var(--terra);transform:scale(1.15);box-shadow:0 0 0 6px rgba(165,77,44,.14)}
+  .js .timeline li .t-label{transition:letter-spacing .5s var(--ease)}
+  .js .timeline li.lit .t-label{letter-spacing:.12em}
+  .js .about-photo{--bp:1}
+  .js .about-photo picture{display:block;filter:drop-shadow(0 26px 30px rgba(58,43,35,.28))}
+  .js .about-photo img{box-shadow:none;clip-path:inset(calc((1 - var(--bp)) * 34%) calc((1 - var(--bp)) * 11%) calc((1 - var(--bp)) * 4%) calc((1 - var(--bp)) * 11%) round calc(24px + (1 - var(--bp)) * 6%) calc(24px + (1 - var(--bp)) * 6%) calc(24px + (1 - var(--bp)) * 46%) calc(24px + (1 - var(--bp)) * 46%) / calc(24px + (1 - var(--bp)) * 6%) calc(24px + (1 - var(--bp)) * 6%) calc(24px + (1 - var(--bp)) * 76%) calc(24px + (1 - var(--bp)) * 76%))}
+  @media(prefers-reduced-motion:reduce){
+    .js .hero-stage,.js .hero-media,.js .hero-copy{transform:none;opacity:1;border-radius:28px}
+    .js .ws.reveal,.js .aud.reveal{transform:none}
+    .js .timeline::after{transform:none}
+    .js .about-photo img{clip-path:none}
+  }
+  html.nm .hero-stage,html.nm .hero-media,html.nm .hero-copy{transform:none!important;opacity:1!important;border-radius:28px!important}
+  html.nm .timeline::after{transform:none!important}
+  html.nm .timeline li::before{background:var(--terra)}
+  html.nm .about-photo img{clip-path:none!important}
+  html.hc .sprog,html.hc .timeline::after{background:#000}
 </style>
 </head>
 <body>
@@ -528,6 +558,7 @@
 
 <aside class="announce" aria-label="הודעות"><p><span>לא צריך שום ניסיון ביצירה</span><span class="sep" aria-hidden="true">✦</span><span>סטודיו בלב תל אביב, ליד כיכר רבין</span><span class="sep" aria-hidden="true">✦</span><span>אפשר להזמין סדנה גם כמתנה</span></p></aside>
 <header id="top">
+  <div class="sprog" aria-hidden="true"></div>
   <nav class="wrap" aria-label="ניווט ראשי">
     <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <ul class="menu" id="menu">
@@ -693,7 +724,7 @@
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="wrap about-grid">
-      <figure class="about-photo reveal">
+      <figure class="about-photo">
         <picture><source srcset="img/group.webp" type="image/webp"><img width="822" height="612" src="img/group.jpg" alt="משתתפי סדנת קרמיקה עם הכלים שיצרו" loading="lazy"></picture>
         <figcaption>סוף סדנה, וכל הכלים שנוצרו בה</figcaption>
       </figure>
@@ -1136,6 +1167,60 @@
     if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
   }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // scroll effects: progress bar, shrinking hero, filling timeline, bowl reveal
+  const rmq = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionOK = () => !rmq.matches && !document.documentElement.classList.contains('nm');
+  const sprog = document.querySelector('.sprog'), hero = document.querySelector('.hero'), stage = document.querySelector('.hero-stage');
+  const tl = document.querySelector('.timeline'), tlItems = tl ? [...tl.children] : [], aboutFig = document.querySelector('.about-photo'), aboutImg = aboutFig && aboutFig.querySelector('img');
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  let ticking = false;
+  const fx = () => {
+    ticking = false;
+    const vh = innerHeight, max = document.documentElement.scrollHeight - vh, ok = motionOK();
+    sprog.style.setProperty('--sp', max > 0 ? clamp01(scrollY / max).toFixed(4) : 0);
+    hero.style.setProperty('--hp', ok ? clamp01(scrollY / stage.offsetHeight).toFixed(4) : 0);
+    if (tl) {
+      const r = tl.getBoundingClientRect(), tp = ok ? clamp01((vh * .62 - r.top) / r.height) : 1;
+      tl.style.setProperty('--tp', tp.toFixed(4));
+      tlItems.forEach(li => li.classList.toggle('lit', li.offsetTop + 12 <= tp * r.height + 1));
+    }
+    if (aboutFig) {
+      const r = aboutImg.getBoundingClientRect();
+      aboutFig.style.setProperty('--bp', ok ? clamp01((vh * .95 - r.bottom) / (vh * .35)).toFixed(4) : 1);
+    }
+  };
+  const reqFx = () => { if (!ticking) { ticking = true; requestAnimationFrame(fx); } };
+  addEventListener('scroll', reqFx, { passive: true });
+  addEventListener('resize', reqFx);
+  rmq.addEventListener('change', reqFx);
+  new MutationObserver(reqFx).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  fx();
+
+  // wave: cards in the same row enter one after another (right to left)
+  const waveDelay = el => {
+    const sibs = [...el.parentElement.children].filter(x => !x.hidden && x.offsetTop === el.offsetTop);
+    sibs.sort((a, b) => b.offsetLeft - a.offsetLeft);
+    return sibs.indexOf(el) * 110;
+  };
+  const wave = el => {
+    const d = motionOK() ? waveDelay(el) : 0;
+    el.style.transitionDelay = d + 'ms';
+    el.classList.add('show');
+    setTimeout(() => { el.style.transitionDelay = ''; }, d + 950);
+  };
+  const wio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { wave(e.target); wio.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.ws.reveal,.aud.reveal').forEach(el => { io.unobserve(el); wio.observe(el); });
+  tabs.forEach(b => b.addEventListener('click', () => {
+    if (!motionOK()) return;
+    const vis = [...wsItems].filter(w => !w.hidden);
+    vis.forEach(w => { w.style.transition = 'none'; w.classList.remove('show'); wio.unobserve(w); });
+    void document.body.offsetHeight;
+    vis.forEach(w => { w.style.transition = ''; wave(w); });
+    reqFx();
+  }));
 
   // hide floating WhatsApp over the contact section
   const wa = document.getElementById('waFloat');
