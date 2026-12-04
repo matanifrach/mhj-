@@ -19,7 +19,7 @@
     root.classList.add('gs');
 
     // ---------- 1. Lenis inertia, synced with ScrollTrigger ----------
-    lenis = new Lenis({ lerp: 0.1, anchors: { offset: -(headerH() + 12) }, autoRaf: false });
+    lenis = new Lenis({ lerp: 0.12, anchors: { offset: -(headerH() + 12) }, autoRaf: false });
     lenis.on('scroll', ScrollTrigger.update);
     tick = t => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
@@ -35,13 +35,13 @@
       const mm = gsap.matchMedia();
       mm.add({ desk: '(min-width: 801px)', mob: '(max-width: 800px)' }, c => {
         const { desk } = c.conditions;
-        const K = desk ? 0.75 : 0.4;           // motion intensity (softer on phones)
+        const K = desk ? 0.6 : 0.32;           // motion intensity (softer on phones)
 
         // ---------- velocity skew ----------
         const skewEls = $$('.ws, .aud, .quote, .svc, .about-photo, .kind, .timeline li, .h2');
         const setters = skewEls.map(el => gsap.quickTo(el, 'skewY', { duration: 0.5, ease: 'power3.out' }));
         const onVel = ({ velocity }) => {
-          const v = gsap.utils.clamp(-8 * K, 8 * K, velocity * 0.24);
+          const v = gsap.utils.clamp(-8 * K, 8 * K, velocity * 0.18);
           setters.forEach(s => s(v));
         };
         lenis.on('scroll', onVel);
@@ -62,8 +62,8 @@
             scrollTrigger: { trigger: h, start: 'top 88%', toggleActions: 'play none none reverse' }
           });
           // giant headings breathe with the scroll
-          gsap.fromTo(h, { scale: 0.94, xPercent: 3 * K }, {
-            scale: 1.02, xPercent: -3 * K, ease: 'none', transformOrigin: '100% 50%',
+          gsap.fromTo(h, { scale: 0.96, xPercent: 2 * K }, {
+            scale: 1.01, xPercent: -2 * K, ease: 'none', transformOrigin: '100% 50%',
             scrollTrigger: { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 1 }
           });
         });
@@ -76,10 +76,10 @@
         const htl = gsap.timeline({
           scrollTrigger: { trigger: '.hero', start: () => 'top ' + headerH(), end: '+=110%', pin: true, pinSpacing: false, scrub: 1, anticipatePin: 1 }
         });
-        htl.to(stage, { scale: 0.86, borderRadius: desk ? 64 : 36, ease: 'none' }, 0)
+        htl.to(stage, { scale: 0.9, borderRadius: desk ? 64 : 36, ease: 'none' }, 0)
            .to('.hero-media img', { scale: 1.35, yPercent: 18, ease: 'none' }, 0)
-           .to(hs.lines[0] || heroH1, { xPercent: 40 * K, ease: 'none' }, 0)
-           .to(hs.lines[1] || heroH1, { xPercent: -40 * K, ease: 'none' }, 0)
+           .to(hs.lines[0] || heroH1, { xPercent: 45 * K, ease: 'none' }, 0)
+           .to(hs.lines[1] || heroH1, { xPercent: -45 * K, ease: 'none' }, 0)
            .to('.hero .lead, .hero-ctas', { y: -80 * K, ease: 'none' }, 0)
            .to('.trust', { yPercent: 60, ease: 'none' }, 0)
            .to(shade, { opacity: 0.55, ease: 'none' }, 0);
@@ -143,8 +143,8 @@
               const next = cards[i + 1]; if (!next) return;
               const top = parseFloat(getComputedStyle(card).top) || 100;
               gsap.timeline({ scrollTrigger: { trigger: next, start: 'top bottom', end: () => 'top ' + (top + 12), scrub: true } })
-                .to(card, { scale: 1 - 0.07 * (cards.length - i) / cards.length - 0.015, ease: 'none' }, 0)
-                .to(dim, { opacity: 0.3, ease: 'none' }, 0);
+                .to(card, { scale: 1 - 0.05 * (cards.length - i) / cards.length - 0.012, ease: 'none' }, 0)
+                .to(dim, { opacity: 0.22, ease: 'none' }, 0);
             });
           });
         };
