@@ -19,7 +19,7 @@
     root.classList.add('gs');
 
     // ---------- 1. Lenis inertia, synced with ScrollTrigger ----------
-    lenis = new Lenis({ lerp: 0.12, anchors: { offset: -(headerH() + 12) }, autoRaf: false });
+    lenis = new Lenis({ lerp: 0.13, anchors: { offset: -(headerH() + 12) }, autoRaf: false });
     lenis.on('scroll', ScrollTrigger.update);
     tick = t => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
@@ -35,13 +35,13 @@
       const mm = gsap.matchMedia();
       mm.add({ desk: '(min-width: 801px)', mob: '(max-width: 800px)' }, c => {
         const { desk } = c.conditions;
-        const K = desk ? 0.6 : 0.32;           // motion intensity (softer on phones)
+        const K = desk ? 0.52 : 0.3;           // motion intensity (softer on phones)
 
         // ---------- velocity skew ----------
-        const skewEls = $$('.ws, .aud, .quote, .svc, .about-photo, .kind, .timeline li, .h2');
+        const skewEls = $$('.aud, .quote, .svc, .about-photo, .kind, .timeline li, .h2');
         const setters = skewEls.map(el => gsap.quickTo(el, 'skewY', { duration: 0.5, ease: 'power3.out' }));
         const onVel = ({ velocity }) => {
-          const v = gsap.utils.clamp(-8 * K, 8 * K, velocity * 0.18);
+          const v = gsap.utils.clamp(-8 * K, 8 * K, velocity * 0.15);
           setters.forEach(s => s(v));
         };
         lenis.on('scroll', onVel);
@@ -76,7 +76,7 @@
         const htl = gsap.timeline({
           scrollTrigger: { trigger: '.hero', start: () => 'top ' + headerH(), end: '+=110%', pin: true, pinSpacing: false, scrub: 1, anticipatePin: 1 }
         });
-        htl.to(stage, { scale: 0.9, borderRadius: desk ? 64 : 36, ease: 'none' }, 0)
+        htl.to(stage, { scale: 0.92, borderRadius: desk ? 64 : 36, ease: 'none' }, 0)
            .to('.hero-media img', { scale: 1.35, yPercent: 18, ease: 'none' }, 0)
            .to(hs.lines[0] || heroH1, { xPercent: 45 * K, ease: 'none' }, 0)
            .to(hs.lines[1] || heroH1, { xPercent: -45 * K, ease: 'none' }, 0)
@@ -123,36 +123,22 @@
         $$('.trust li').forEach((el, i) => gsap.from(el, { y: 50, opacity: 0, duration: .9, ease: 'expo.out', delay: .6 + i * .08 }));
 
         // section blocks rise in as they arrive
-        const risers = $$('.svc, .timeline li, .kind, .shop-head, .head .lead, .contact-list li, .contact form, .creds li');
+        const risers = $$('.svc, .timeline li, .kind, .shop-head, .shop-count, .ws, .head .lead, .contact-list li, .contact form, .creds li');
         gsap.set(risers, { y: 70 * K, opacity: 0 });
         ScrollTrigger.batch(risers, {
           start: 'top 90%', once: true,
           onEnter: b => gsap.to(b, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: 'auto' })
         });
 
-        // ---------- 5. stacking workshop cards ----------
-        let stackCtx = null;
-        const buildStack = () => {
-          stackCtx && stackCtx.revert();
-          stackCtx = gsap.context(() => {
-            const cards = $$('.ws').filter(w => !w.hidden);
-            cards.forEach((card, i) => {
-              card.style.setProperty('--i', i);
-              let dim = card.querySelector('.ws-dim');
-              if (!dim) { dim = document.createElement('span'); dim.className = 'ws-dim'; dim.setAttribute('aria-hidden', 'true'); card.appendChild(dim); }
-              const next = cards[i + 1]; if (!next) return;
-              const top = parseFloat(getComputedStyle(card).top) || 100;
-              gsap.timeline({ scrollTrigger: { trigger: next, start: 'top bottom', end: () => 'top ' + (top + 12), scrub: true } })
-                .to(card, { scale: 1 - 0.05 * (cards.length - i) / cards.length - 0.012, ease: 'none' }, 0)
-                .to(dim, { opacity: 0.22, ease: 'none' }, 0);
-            });
-          });
-        };
-        buildStack();
-        const onTab = () => requestAnimationFrame(() => { buildStack(); ScrollTrigger.refresh(); });
+        // store tabs: the visible products wave in after every filter
+        const onTab = () => requestAnimationFrame(() => {
+          const vis = $$('.ws').filter(w => !w.hidden);
+          gsap.fromTo(vis, { y: 36 * K, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.07, clearProps: 'transform' });
+          ScrollTrigger.refresh();
+        });
         const tabBtns = $$('.tabs button');
         tabBtns.forEach(b => b.addEventListener('click', onTab));
-        c.add(() => () => { tabBtns.forEach(b => b.removeEventListener('click', onTab)); stackCtx && stackCtx.revert(); $$('.ws-dim').forEach(d => d.remove()); $$('.ws').forEach(w => w.style.removeProperty('--i')); });
+        c.add(() => () => tabBtns.forEach(b => b.removeEventListener('click', onTab)));
 
         // the marquee runs faster and flips with scroll direction
         const track = document.querySelector('.marquee-track');
