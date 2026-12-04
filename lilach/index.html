@@ -134,12 +134,17 @@
   .contact-info a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:1.15rem;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
   .contact-info a:hover{color:#f3c7a8}
   .contact-info .ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
-  form{display:grid;gap:14px}
+  form{display:grid;gap:14px;align-content:start}
   form input,form textarea{width:100%;padding:14px 18px;border-radius:14px;border:none;font-family:inherit;font-size:1rem;background:#fff;color:var(--ink)}
   form textarea{min-height:120px;resize:vertical}
   @media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
 
   footer{background:#221e1b;color:#9d938a;text-align:center;padding:24px 0;font-size:.95rem}
+  .contact-info .ic svg{width:20px;height:20px;fill:currentColor}
+  .social{display:flex;justify-content:center;gap:14px;margin-bottom:12px}
+  .social a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;transition:background .2s}
+  .social a:hover{background:var(--terra)}
+  .social svg{width:20px;height:20px;fill:#e8ddd2}
 
   /* FLOATING WHATSAPP */
   .wa-float{position:fixed;bottom:22px;left:22px;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(37,211,102,.45);z-index:50;animation:pulse 2.4s infinite}
@@ -302,6 +307,8 @@
           <a href="https://wa.me/972559500750" target="_blank" rel="noopener"><span class="ic">💬</span>וואטסאפ</a>
           <a href="tel:+972559500750"><span class="ic">📞</span><span dir="ltr">055-950-0750</span></a>
           <a href="mailto:Lilach.therapy1@gmail.com"><span class="ic">✉️</span>Lilach.therapy1@gmail.com</a>
+          <a href="https://www.instagram.com/lilachyunger/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></span>אינסטגרם</a>
+          <a href="https://www.facebook.com/share/18929D6BzW/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg></span>פייסבוק</a>
           <a href="#contact"><span class="ic">📍</span>סטודיו בתל אביב, סמוך לכיכר רבין</a>
         </div>
         <!-- הטופס עובד אוטומטית ב-Netlify Forms (בחינם) -->
@@ -318,7 +325,7 @@
   </section>
 </main>
 
-<footer>© <span id="y"></span> לילך יונגר · טיפול משפחתי, סדנאות ויצירה · תל אביב</footer>
+<footer><div class="social"><a href="https://www.instagram.com/lilachyunger/" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a><a href="https://www.facebook.com/share/18929D6BzW/" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg></a></div>© <span id="y"></span> לילך יונגר · סדנאות קרמיקה ויצירה, טיפול משפחתי · תל אביב</footer>
 
 <a class="wa-float" href="https://wa.me/972559500750" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg>
