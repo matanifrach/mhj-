@@ -23,6 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c8664a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fbf6ef' font-family='serif' font-weight='700'%3E%D7%9C%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Assistant-300-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/FrankRuhlLibre-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ceramics.webp" as="image" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -174,7 +175,19 @@
   .notsure{margin-top:50px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1.5px dashed var(--terra);border-radius:22px;padding:28px 32px}
   .notsure p{font-size:1.15rem;max-width:620px}
   @media(max-width:980px){.aud-grid{grid-template-columns:repeat(2,1fr)}.kinds{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:620px){.aud-grid{grid-template-columns:1fr}.aud{padding:20px 18px}.notsure{padding:24px 20px}.notsure .btn{width:100%}}
+  @media(max-width:620px){
+    .aud-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .aud{flex-direction:column;gap:10px;padding:16px 14px;border-radius:16px}
+    .aud:last-child{grid-column:1/-1}
+    .aud-ic{width:42px;height:42px;border-radius:12px}
+    .aud-ic .icon{width:22px;height:22px}
+    .aud h3{font-size:1.12rem;line-height:1.25}
+    .aud p{font-size:.9rem;line-height:1.5}
+    .kinds{gap:10px}
+    .kind a{padding:24px 12px 20px}
+    .kind strong{font-size:1.2rem}
+    .notsure{padding:24px 20px}.notsure .btn{width:100%}
+  }
   html.hc .aud-ic{background:#000}
   html.hc .kind a{background:#000}
 
@@ -242,6 +255,11 @@
   .who strong{display:block;line-height:1.2}
   .who small{color:var(--muted);font-size:.85rem}
   @media(max-width:980px){.quotes{grid-template-columns:1fr}}
+  .more{display:none;background:none;border:none;color:var(--terra);font:700 .95rem var(--sans);cursor:pointer;padding:0;margin:-14px 0 20px;align-self:flex-start;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:700px){
+    .quote.clamp p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+    .quote.clamp .more{display:inline-block}
+  }
 
   /* CTA BAND */
   .band{padding:0 0 110px}
@@ -581,19 +599,22 @@
         <p class="lead">ביקורות אמיתיות מגוגל</p>
       </div>
       <div class="quotes">
-        <blockquote class="quote reveal">
+        <blockquote class="quote clamp reveal">
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">★★★★★</div>
           <p>חגגנו יום הולדת שבעים לחמותי בסדנה משפחתית. היה לנו ערב מיוחד של גיבוש, חיבור ונוכחות משפחתית. צחקנו, התרגשנו ובעיקר היינו כולנו ביחד. העניקנו מתנה נהדרת לחמותי עם סיפורים מכל תקופות חייה ויצאנו עם תוצרים נפלאים ויפים שנשארים כזיכרון מתוק לחוויה הנהדרת.</p>
+          <button class="more" type="button" aria-expanded="false">קראו עוד</button>
           <div class="who"><span class="ini">T</span><div><strong lang="en">Tehila Pomeranc</strong><small>ביקורת בגוגל</small></div></div>
         </blockquote>
-        <blockquote class="quote reveal d1">
+        <blockquote class="quote clamp reveal d1">
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">★★★★★</div>
           <p>הזמנו את לילך לסדנת קרמיקה למסיבת סיום למורים, 70 מורים. היא הגיעה עם כל הציוד, החומרים וגם עם מוסיקה רקע... הסבירה בסבלנות מס' פעמים, הדגימה, תיקנה ועברה בין כולם. הרגשנו שיש שלושה מדריכים. הסדנה היתה מקסימה ומגבשת והתוצרים היו נפלאים. מומלץ בחום!</p>
+          <button class="more" type="button" aria-expanded="false">קראו עוד</button>
           <div class="who"><span class="ini">ע</span><div><strong>ערן הסר</strong><small>ביקורת בגוגל</small></div></div>
         </blockquote>
-        <blockquote class="quote reveal d2">
+        <blockquote class="quote clamp reveal d2">
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">★★★★★</div>
           <p>לילך נשמה אמיתית. עשינו אצלה קורס קדרות ותמיכה לאמהות לילדים עם צרכים מיוחדים וזה פשוט היה הכל בשבילי. לילך כל כך אמפתית, מכילה, חמה ומכוונת, והיא יצרה מרחב בטוח ונעים. ממליצה מכל הלב.</p>
+          <button class="more" type="button" aria-expanded="false">קראו עוד</button>
           <div class="who"><span class="ini">D</span><div><strong lang="en">Deborah Danan</strong><small>ביקורת בגוגל</small></div></div>
         </blockquote>
       </div>
@@ -635,7 +656,7 @@
         <input type="hidden" name="form-name" value="contact">
         <p hidden><label>לא למלא: <input name="bot-field"></label></p>
         <div class="field"><label for="f-name">שם מלא <span class="req" aria-hidden="true">*</span></label><input id="f-name" type="text" name="name" autocomplete="name" placeholder="איך קוראים לך?" required></div>
-        <div class="field"><label for="f-phone">טלפון <span class="req" aria-hidden="true">*</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="rtl" required></div>
+        <div class="field"><label for="f-phone">טלפון <span class="req" aria-hidden="true">*</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="rtl" pattern="^(\+972[\-\s]?|0)[2-9][\d\-\s]{7,11}$" required></div>
         <div class="field"><label for="f-msg">במה אוכל לעזור?</label><textarea id="f-msg" name="message" placeholder="למשל: יום הולדת 70 לאמא, בערך 15 משתתפים"></textarea></div>
         <label class="consent"><input type="checkbox" name="privacy-consent" value="yes" required> <span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות<span class="sr-only"> (נפתח בחלון חדש)</span></a> ואני מאשר/ת שהפרטים שלי יישמרו לצורך מענה לפנייה <span class="req" aria-hidden="true">*</span></span></label>
         <button class="btn" type="submit">שליחה</button>
@@ -766,6 +787,29 @@
     if (a) a.setAttribute('aria-current', 'true');
   }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(x => navIO.observe(x));
+
+  // read more in reviews
+  document.querySelectorAll('.quote .more').forEach(b => b.addEventListener('click', () => {
+    const q = b.closest('.quote'), open = q.classList.toggle('clamp');
+    b.textContent = open ? 'קראו עוד' : 'הצגת פחות';
+    b.setAttribute('aria-expanded', String(!open));
+  }));
+
+  // form validation messages in Hebrew
+  const msgs = {
+    'f-name': { valueMissing: 'נא למלא שם' },
+    'f-phone': { valueMissing: 'נא למלא מספר טלפון', patternMismatch: 'נא למלא מספר טלפון תקין, למשל 050-1234567' }
+  };
+  document.querySelectorAll('form[name="contact"] input').forEach(el => {
+    el.addEventListener('invalid', () => {
+      const m = msgs[el.id] || {};
+      if (el.type === 'checkbox') el.setCustomValidity('נא לאשר את מדיניות הפרטיות כדי לשלוח');
+      else if (el.validity.valueMissing) el.setCustomValidity(m.valueMissing || 'נא למלא את השדה');
+      else if (el.validity.patternMismatch) el.setCustomValidity(m.patternMismatch || 'הערך אינו תקין');
+    });
+    el.addEventListener('input', () => el.setCustomValidity(''));
+    el.addEventListener('change', () => el.setCustomValidity(''));
+  });
 
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => {
