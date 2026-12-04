@@ -14,8 +14,8 @@
   html{font-size:calc(20px * var(--scale))}
   body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);
     font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;display:flex;flex-direction:column;
-    user-select:none}
-  .wrap{width:100%;max-width:1400px;margin:0 auto;padding:1.2rem 1.6rem;flex:1;display:flex;flex-direction:column;gap:1.2rem}
+    user-select:none;height:100vh;overflow:hidden}
+  .wrap{width:100%;max-width:1400px;margin:0 auto;padding:1.2rem 1.6rem;flex:1;display:flex;flex-direction:column;gap:1.2rem;min-height:0}
 
   /* כותרת: ברכה, שעה, תאריך, מזג אוויר */
   header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
@@ -33,16 +33,17 @@
   form.search input:focus{outline:none;border-color:var(--focus)}
   form.search button{font:inherit;font-size:1.5rem;font-weight:700;padding:0 1.8rem;border-radius:1rem;border:0;
     background:var(--focus);color:#fff;cursor:pointer}
+  form.search button.files{background:#e8a317}
 
   /* אריחים */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;flex:1}
+  .grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);grid-auto-rows:1fr;gap:1.2rem;flex:1;min-height:0}
   .tile{border:0;border-radius:1.6rem;padding:1.2rem;cursor:pointer;color:#fff;font:inherit;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;min-height:11rem;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-height:0;overflow:hidden;
     box-shadow:0 .4rem 0 rgba(0,0,0,.18),0 .6rem 1.4rem rgba(0,0,0,.12);transition:transform .12s,box-shadow .12s}
   .tile:hover,.tile:focus-visible{transform:translateY(-.25rem) scale(1.02);outline:.35rem solid var(--focus);outline-offset:.25rem}
   .tile:active{transform:translateY(.2rem);box-shadow:0 .1rem 0 rgba(0,0,0,.2)}
-  .tile .ic{font-size:4.2rem;line-height:1}
-  .tile .lb{font-size:2rem;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+  .tile .ic{font-size:clamp(2rem,9vh,4.2rem);line-height:1}
+  .tile .lb{font-size:2rem;font-weight:800;white-space:nowrap;text-shadow:0 2px 4px rgba(0,0,0,.25)}
   .tile.busy{opacity:.6;pointer-events:none}
 
   /* כפתור עזרה */
@@ -95,7 +96,8 @@
 
   <form class="search" id="search">
     <input id="q" type="search" placeholder="מה תרצי לחפש? כתבי כאן..." autocomplete="off">
-    <button type="submit">🔍 חפשי</button>
+    <button type="submit" data-where="web">🔍 באינטרנט</button>
+    <button type="submit" data-where="files" class="files">📁 בקבצים שלי</button>
   </form>
 
   <main class="grid" id="grid"></main>
@@ -157,6 +159,7 @@ const CITIES = {
 const DEFAULTS = {
   name:'', helper:'מתן', phone:'', scale:'1.2', city:'תל אביב',
   tiles:[
+    {ic:'📁', lb:'המסמכים שלי', url:'https://drive.google.com/drive/my-drive', c:'#0f9d8a'},
     {ic:'💬', lb:'וואטסאפ',  url:'https://web.whatsapp.com',     c:'#25a35a'},
     {ic:'▶️', lb:'יוטיוב',    url:'https://www.youtube.com',      c:'#e02424'},
     {ic:'📰', lb:'חדשות',    url:'https://www.ynet.co.il',       c:'#2b59c3'},
@@ -190,6 +193,7 @@ function openUrl(url){
 function render(){
   document.documentElement.style.setProperty('--scale', cfg.scale);
   const grid=$('#grid'); grid.innerHTML='';
+  const n=cfg.tiles.length; grid.style.setProperty('--cols', n<=4?Math.max(n,1):n<=6?3:4);
   cfg.tiles.forEach(t=>{
     const b=document.createElement('button');
     b.className='tile'; b.style.background=t.c;
@@ -236,8 +240,11 @@ setInterval(weather, 30*60*1000);
 /* ---------- חיפוש ---------- */
 $('#search').onsubmit=e=>{
   e.preventDefault(); const q=$('#q').value.trim();
+  const where=(e.submitter&&e.submitter.dataset.where)||'web';
   if(!q){ toast('קודם כתבי מה לחפש 🙂'); $('#q').focus(); return; }
-  openUrl('https://www.google.com/search?q='+encodeURIComponent(q)); $('#q').value='';
+  if(where==='files'){ toast('מחפשת בקבצים שלך...'); openUrl('https://drive.google.com/drive/search?q='+encodeURIComponent(q)); }
+  else openUrl('https://www.google.com/search?q='+encodeURIComponent(q));
+  $('#q').value='';
 };
 
 /* ---------- עזרה ---------- */
