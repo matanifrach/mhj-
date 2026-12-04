@@ -117,7 +117,8 @@
         $$('.aud').forEach((el, i) => gsap.fromTo(el, { yPercent: [30, 0, -30][i % 3] * K }, {
           yPercent: [-30, 0, 30][i % 3] * K, ease: 'none', scrollTrigger: { trigger: '.aud-grid', start: 'top bottom', end: 'bottom top', scrub: true }
         }));
-        $$('.quote').forEach((el, i) => gsap.fromTo(el, { yPercent: [20, -5, 30][i % 3] * K }, {
+        // single column on narrow screens: no per-card offset there, so reviews never overlap
+        if (matchMedia('(min-width:981px)').matches) $$('.quote').forEach((el, i) => gsap.fromTo(el, { yPercent: [20, -5, 30][i % 3] * K }, {
           yPercent: [-20, 5, -30][i % 3] * K, ease: 'none', scrollTrigger: { trigger: '.quotes', start: 'top bottom', end: 'bottom top', scrub: true }
         }));
         $$('.trust li').forEach((el, i) => gsap.from(el, { y: 50, opacity: 0, duration: .9, ease: 'expo.out', delay: .6 + i * .08 }));
