@@ -737,7 +737,7 @@
       </div>
       <div>
         <h2 class="fh">יצירת קשר</h2>
-        <ul><li><a href="tel:+972559500750" dir="ltr">055-950-0750</a></li><li><a href="mailto:Lilach.therapy1@gmail.com">Lilach.therapy1@gmail.com</a></li><li><a href="#contact">השארת פרטים</a></li><li><a href="accessibility.html">הצהרת נגישות</a></li><li><a href="privacy.html">מדיניות פרטיות</a></li></ul>
+        <ul><li><a href="tel:+972559500750" dir="ltr">055-950-0750</a></li><li><a href="mailto:Lilach.therapy1@gmail.com">Lilach.therapy1@gmail.com</a></li><li><a href="#contact">השארת פרטים</a></li><li><a href="accessibility.html">הצהרת נגישות</a></li><li><a href="privacy.html">מדיניות פרטיות</a></li><li><a href="cancellation.html">מדיניות ביטולים</a></li></ul>
       </div>
     </div>
     <p class="copy">© <span id="y"></span> לילך יונגר. כל הזכויות שמורות.</p>
@@ -774,6 +774,7 @@
     </ol>
     <div class="book-body">
       <input type="hidden" name="form-name" value="booking">
+      <input type="hidden" name="booking-id" id="b-id">
       <p hidden><label>לא למלא: <input name="bot-field"></label></p>
       <p class="note" style="text-align:right">שדות המסומנים ב-<span class="req" aria-hidden="true">*</span> הם שדות חובה</p>
       <div class="field"><label for="b-ws">איזו סדנה? <span class="req" aria-hidden="true">*</span></label>
@@ -806,7 +807,7 @@
     <div class="book-foot">
       <div class="book-sum"><span>מקדמה לשריון המקום</span><strong>₪300</strong></div>
       <p class="book-fine">היתרה משולמת ביום הסדנה. אם התאריך לא מתאים, המקדמה חוזרת במלואה.</p>
-      <label class="consent"><input type="checkbox" id="b-consent" name="privacy-consent" value="yes" required> <span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות<span class="sr-only"> (נפתח בחלון חדש)</span></a> ואני מאשר/ת את שמירת הפרטים לצורך ההזמנה <span class="req" aria-hidden="true">*</span></span></label>
+      <label class="consent"><input type="checkbox" id="b-consent" name="privacy-consent" value="yes" required> <span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות<span class="sr-only"> (נפתח בחלון חדש)</span></a> ואת <a href="cancellation.html" target="_blank" rel="noopener">מדיניות הביטולים<span class="sr-only"> (נפתח בחלון חדש)</span></a>, ואני מאשר/ת את שמירת הפרטים לצורך ההזמנה <span class="req" aria-hidden="true">*</span></span></label>
       <p class="book-err" id="bookErr" role="alert" hidden></p>
       <button class="btn" type="submit" id="bookSubmit">שליחת ההזמנה</button>
       <p class="note" id="bookNote">לילך תאשר את התאריך ותשלח לכם קישור לתשלום המקדמה</p>
@@ -909,11 +910,17 @@
   }));
 
   // booking drawer
-  // כשיהיה קישור תשלום מ-PayPlus: מדביקים אותו כאן בין המרכאות, והכפתור יעביר ישר לתשלום המקדמה
-  const PAY_URL = '';
+  // התשלום פעיל רק כשמפתחות PayPlus מוגדרים בנטליפיי (ראו netlify/functions/create-payment.mjs)
+  const PAY_FN = '/.netlify/functions/create-payment';
   const dlg = document.getElementById('book'), bf = document.getElementById('bookForm'), done = document.getElementById('bookDone');
   const bSubmit = document.getElementById('bookSubmit'), bErr = document.getElementById('bookErr');
-  if (PAY_URL) { bSubmit.textContent = 'לתשלום מקדמה ₪300'; document.getElementById('bookNote').textContent = 'התשלום מתבצע בדף מאובטח של חברת הסליקה'; }
+  let payOn = false;
+  fetch(PAY_FN).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.enabled) return;
+    payOn = true;
+    bSubmit.textContent = 'לתשלום מקדמה ₪' + j.deposit;
+    document.getElementById('bookNote').textContent = 'התשלום מתבצע בדף מאובטח של PayPlus. פרטי האשראי לא נשמרים באתר';
+  }).catch(() => {});
   const t = new Date(); t.setDate(t.getDate() + 1);
   bf.date.min = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   function openBook(ws) {
@@ -927,6 +934,7 @@
       e.preventDefault(); setMenu(false); openBook(el.dataset.book);
     }));
   }
+  if (/[?&]book=1/.test(location.search) && typeof dlg.showModal === 'function') openBook('');
   dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   const gift = document.getElementById('b-gift'), giftFor = document.getElementById('giftFor');
@@ -934,11 +942,20 @@
   bf.addEventListener('submit', async e => {
     e.preventDefault();
     bErr.hidden = true; bSubmit.disabled = true; const label = bSubmit.textContent; bSubmit.textContent = 'שולח...';
+    document.getElementById('b-id').value = 'L' + Date.now().toString(36).toUpperCase();
     const fd = new FormData(bf);
     try {
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() });
       if (!r.ok) throw new Error(r.status);
-      if (PAY_URL) { location.href = PAY_URL; return; }
+      if (payOn) {
+        bSubmit.textContent = 'מעביר לתשלום...';
+        try {
+          const pr = await fetch(PAY_FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bookingId: fd.get('booking-id'), workshop: fd.get('workshop'), date: fd.get('date'), participants: fd.get('participants'), name: fd.get('name'), phone: fd.get('phone'), email: fd.get('email') }) });
+          const pj = pr.ok ? await pr.json() : null;
+          if (pj && pj.url) { location.href = pj.url; return; }
+        } catch (_) {}
+        // אם התשלום לא נפתח, ההזמנה כבר נשמרה: ממשיכים למסך האישור עם וואטסאפ
+      }
       const msg = `היי לילך, שלחתי הזמנה דרך האתר:\n${fd.get('workshop')}\nתאריך מועדף: ${fd.get('date').split('-').reverse().join('/')} (${fd.get('time')})\nמשתתפים: ${fd.get('participants')}\nשם: ${fd.get('name')}`;
       document.getElementById('bookWa').href = 'https://wa.me/972559500750?text=' + encodeURIComponent(msg);
       bf.reset(); giftFor.hidden = true; bf.hidden = true; done.hidden = false; done.focus();
