@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>לילך יונגר - טיפול משפחתי, סדנאות ויצירה | תל אביב</title>
-<meta name="description" content="לילך יונגר - טיפול משפחתי, סדנאות משפחתיות, יצירה ואמנות בתל אביב. לתיאום שיחת היכרות בוואטסאפ.">
+<meta name="description" content="לילך יונגר - סדנאות קרמיקה ויצירה למשפחות, לאירועים ולצוותים, וטיפול משפחתי. סטודיו בתל אביב, סמוך לכיכר רבין.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@700&display=swap" rel="stylesheet">
@@ -73,7 +73,13 @@
   .about-img img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
   .about-img figcaption{text-align:center;color:var(--muted);font-weight:600;margin-top:10px}
   .about h2{font-family:'Karantina',sans-serif;font-size:3rem;line-height:1;margin-bottom:18px}
-  .about p+p{margin-top:14px}
+  .about p+p,.about .creds+p{margin-top:14px}
+  .about-head{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .about-head h2{margin-bottom:0}
+  .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px var(--terra);flex-shrink:0}
+  .creds{list-style:none;margin:18px 0;display:grid;gap:8px}
+  .creds li{background:var(--cream);border-radius:12px;padding:10px 16px;font-weight:600}
+  .sign{color:var(--terra-dark)}
   @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
 
   /* SERVICES */
@@ -169,9 +175,19 @@
     <div class="wrap about-grid">
       <figure class="about-img reveal"><img src="img/group.jpg" alt="משתתפי סדנת קרמיקה עם הכלים שיצרו" loading="lazy"><figcaption>סוף סדנה, וכל הכלים שנוצרו בה 🏺</figcaption></figure>
       <div class="reveal">
-        <h2>נעים להכיר, אני לילך</h2>
-        <p class="todo">[להשלים: כמה משפטים על לילך - הכשרה מקצועית, ניסיון, ולמה היא עושה את מה שהיא עושה.]</p>
-        <p>אני מאמינה שדרך יצירה ואמנות קל יותר לדבר על מה שחשוב באמת. במפגשים שלי כל אחד מבני המשפחה מוצא את הקול שלו, ויחד בונים חיבור חדש.</p>
+        <div class="about-head">
+          <img class="avatar" src="img/lilach.jpg" alt="לילך יונגר" loading="lazy">
+          <h2>נעים להכיר, אני לילך</h2>
+        </div>
+        <p>יש לי סטודיו שמטרתו לחבר בין אנשים דרך יצירה משותפת ולאפשר הזדמנות להכיר בדרך שונה.</p>
+        <p>הסטודיו ממוקם בלב תל אביב, סמוך לכיכר רבין. אזור שבו יש לכאורה אפשרויות רבות למפגשים, אבל הרגשתי שחסרה כאן סביבה טבעית וחיפשתי אפשרות אחרת למפגש אמיתי, מקרב וחווייתי.</p>
+        <p>אני מטפלת, יוצרת ומנחת סדנאות יצירה והתפתחות אישית דרך מפגש יצירתי בחומר לצוותים, מטפלים ומשפחות.</p>
+        <ul class="creds">
+          <li>🎓 בוגרת המחלקה לעיצוב קרמי בבצלאל</li>
+          <li>🎨 מטפלת בהבעה ויצירה (M.A)</li>
+          <li>👨‍👩‍👧 מתמחה בטיפול זוגי ומשפחתי באוניברסיטת תל אביב</li>
+        </ul>
+        <p class="sign">ימים יפים, מלאי יצירה ואהבה<br><strong>לילך</strong></p>
       </div>
     </div>
   </section>
@@ -251,7 +267,7 @@
           <a href="https://wa.me/972559500750" target="_blank" rel="noopener"><span class="ic">💬</span>וואטסאפ</a>
           <a href="tel:+972559500750"><span class="ic">📞</span><span dir="ltr">055-950-0750</span></a>
           <a href="mailto:Lilach.therapy1@gmail.com"><span class="ic">✉️</span>Lilach.therapy1@gmail.com</a>
-          <a href="#contact"><span class="ic">📍</span>תל אביב</a>
+          <a href="#contact"><span class="ic">📍</span>סטודיו בתל אביב, סמוך לכיכר רבין</a>
         </div>
         <!-- הטופס עובד אוטומטית ב-Netlify Forms (בחינם) -->
         <form class="reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
