@@ -79,10 +79,42 @@
   .settings .actions{display:flex;gap:.5em;flex-wrap:wrap;margin-top:1em}
   .settings .actions .primary{background:var(--focus);color:#fff;border-color:var(--focus)}
   .settings .hint{color:#666;font-size:14px}
+
+  /* ===== הקבצים שלי ===== */
+  [hidden]{display:none!important}
+  .topbar{display:flex;align-items:center;gap:1.2rem}
+  .back{border:0;border-radius:1.2rem;background:#1d1d1f;color:#fff;font:inherit;font-size:1.7rem;font-weight:800;padding:.8rem 1.6rem;cursor:pointer;white-space:nowrap}
+  .back:hover,.back:focus-visible{outline:.35rem solid var(--focus);outline-offset:.2rem}
+  .topbar h1{margin:0;font-size:2.4rem;flex:1}
+  .ghost{border:3px solid var(--line);background:#fff;border-radius:1rem;font:inherit;font-size:1.1rem;padding:.5rem 1rem;cursor:pointer;color:var(--muted)}
+  .fsearch{width:100%;font:inherit;font-size:1.5rem;padding:.8rem 1.2rem;border-radius:1rem;border:3px solid var(--line);background:#fff;user-select:text}
+  .fsearch:focus{outline:none;border-color:var(--focus)}
+  .chips{display:flex;gap:.8rem;flex-wrap:wrap}
+  .fchip{border:3px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:1.4rem;font-weight:700;padding:.5rem 1.3rem;cursor:pointer}
+  .fchip.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+  .finfo{font-size:1.2rem;color:var(--muted);min-height:1.4em}
+  .fgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));grid-auto-rows:max-content;gap:1rem;padding:.3rem}
+  .fcard{border:3px solid var(--line);background:#fff;border-radius:1.2rem;padding:.8rem;cursor:pointer;font:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
+  .fcard:hover,.fcard:focus-visible{outline:.35rem solid var(--focus);outline-offset:.1rem}
+  .fcard.k-video{border-color:#f3b4b4}.fcard.k-audio{border-color:#b9d8f5}.fcard.k-doc{border-color:#c5c9f2}.fcard.k-image{border-color:#f3dca0}
+  .fc-ic{font-size:2.8rem;line-height:1;width:100%;height:3.8rem;display:flex;align-items:center;justify-content:center;border-radius:.8rem}
+  .fc-ic.thumb{background:center/cover no-repeat}
+  .fc-name{font-size:1.35rem;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+  .fc-date{font-size:1.05rem;color:var(--muted)}
+  .fstate{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:1.2rem 1rem;text-align:center}
+  .fs-ic{font-size:4rem}.fs-tx{font-size:2rem;font-weight:700}
+  #player .stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;border-radius:1.4rem;padding:1rem;gap:1rem}
+  #player video,#player img{max-width:100%;max-height:100%;min-height:0;flex:1;object-fit:contain;border-radius:.6rem;background:#000}
+  #player img:not([src]){min-width:60%;background:#333}
+  #player audio{width:90%;height:4rem}
+  .p-audio-ic{font-size:9rem}
+  .pbar{display:flex;justify-content:center}
+  .pbtn{border:0;border-radius:1.2rem;background:var(--focus);color:#fff;font:inherit;font-size:1.8rem;font-weight:800;padding:.8rem 2.4rem;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="home">
   <header>
     <div>
       <h1 class="greet" id="greet">שלום</h1>
@@ -103,6 +135,36 @@
   <main class="grid" id="grid"></main>
 
   <button class="help" id="help">🆘 צריכה עזרה? לחצי כאן</button>
+</div>
+
+
+<!-- הקבצים שלי -->
+<div class="wrap" id="filesView" hidden>
+  <div class="topbar">
+    <button class="back" id="fBack">➡ חזרה למסך הבית</button>
+    <h1>📁 הקבצים שלי</h1>
+    <button class="ghost" id="fFolder" title="פתיחה בסייר הקבצים">פתיחה בתיקייה</button>
+  </div>
+  <input class="fsearch" id="fq" type="search" placeholder="🔍 מה את מחפשת? למשל: יום הולדת" autocomplete="off">
+  <div class="chips">
+    <button class="fchip" data-f="all">הכל</button>
+    <button class="fchip" data-f="video">🎬 סרטונים</button>
+    <button class="fchip" data-f="audio">🎙️ הקלטות</button>
+    <button class="fchip" data-f="doc">📄 מסמכים</button>
+    <button class="fchip" data-f="image">🖼️ תמונות</button>
+  </div>
+  <div class="finfo" id="fInfo"></div>
+  <div class="fgrid" id="fGrid"></div>
+</div>
+
+<!-- נגן -->
+<div class="wrap" id="player" hidden>
+  <div class="topbar">
+    <button class="back" id="pBack">➡ חזרה לקבצים</button>
+    <h1 id="pTitle"></h1>
+  </div>
+  <div class="stage" id="pStage"></div>
+  <div class="pbar"><button class="pbtn" id="pPlay">⏯ עצירה / המשך</button></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -134,8 +196,10 @@
     <label>מזג אוויר - עיר</label>
     <select id="sCity"></select>
 
+    <label>תיקיית הקבצים של סבתא</label>
+    <div class="actions" style="margin-top:0"><button id="sFolder">📂 בחירה / החלפה של התיקייה</button></div>
     <h2 style="margin-top:1em">אריחים</h2>
-    <div class="hint">אימוג'י · שם · קישור · צבע · הזזה למעלה/למטה · מחיקה</div>
+    <div class="hint">אימוג'י · שם · קישור · צבע · הזזה למעלה/למטה · מחיקה. קישורים מיוחדים: app:files (כל הקבצים), app:files:video / audio / doc / image</div>
     <div id="tiles"></div>
     <div class="actions">
       <button id="addTile">➕ אריח חדש</button>
@@ -149,6 +213,7 @@
   </div>
 </div>
 
+<script src="files.js"></script>
 <script>
 const CITIES = {
   'תל אביב':[32.08,34.78],'ירושלים':[31.77,35.21],'חיפה':[32.79,34.99],'באר שבע':[31.25,34.79],
@@ -159,11 +224,11 @@ const CITIES = {
 const DEFAULTS = {
   name:'', helper:'מתן', phone:'', scale:'1.2', city:'תל אביב',
   tiles:[
-    {ic:'📁', lb:'המסמכים שלי', url:'https://drive.google.com/drive/my-drive', c:'#0f9d8a'},
+    {ic:'📁', lb:'הקבצים שלי', url:'app:files', c:'#0f9d8a'},
     {ic:'💬', lb:'וואטסאפ',  url:'https://web.whatsapp.com',     c:'#25a35a'},
     {ic:'▶️', lb:'יוטיוב',    url:'https://www.youtube.com',      c:'#e02424'},
     {ic:'📰', lb:'חדשות',    url:'https://www.ynet.co.il',       c:'#2b59c3'},
-    {ic:'🖼️', lb:'תמונות',   url:'https://photos.google.com',    c:'#e8a317'},
+    {ic:'🖼️', lb:'תמונות',   url:'app:files:image',              c:'#e8a317'},
     {ic:'✉️', lb:'מיילים',   url:'https://mail.google.com',      c:'#7b3fbf'},
     {ic:'🎵', lb:'שירים',    url:'https://www.youtube.com/results?search_query=שירים+ישראליים+נוסטלגיה', c:'#d1495b'}
   ]
@@ -203,6 +268,7 @@ function render(){
     b.onclick=()=>{
       // מונע פתיחה של הרבה חלונות מלחיצה כפולה
       b.classList.add('busy'); setTimeout(()=>b.classList.remove('busy'),2500);
+      if(t.url.startsWith('app:files')){ FILES.open(t.url.split(':')[2]||'all'); return; }
       toast('פותחת את ' + t.lb + '...');
       openUrl(t.url);
     };
@@ -241,8 +307,9 @@ setInterval(weather, 30*60*1000);
 $('#search').onsubmit=e=>{
   e.preventDefault(); const q=$('#q').value.trim();
   const where=(e.submitter&&e.submitter.dataset.where)||'web';
+  if(!q && where==='files'){ FILES.open(); return; }
   if(!q){ toast('קודם כתבי מה לחפש 🙂'); $('#q').focus(); return; }
-  if(where==='files'){ toast('מחפשת בקבצים שלך...'); openUrl('https://drive.google.com/drive/search?q='+encodeURIComponent(q)); }
+  if(where==='files'){ FILES.open('all', q); }
   else openUrl('https://www.google.com/search?q='+encodeURIComponent(q));
   $('#q').value='';
 };
@@ -299,6 +366,8 @@ $('#saveSet').onclick=()=>{
 };
 $('#resetSet').onclick=()=>{ if(confirm('לאפס הכל לברירת המחדל?')){ localStorage.removeItem('savta-cfg'); cfg=load(); render(); $('#setModal').classList.remove('open'); } };
 
+$('#sFolder').onclick=()=>FILES.connect();
+FILES.init({demo:new URLSearchParams(location.search).has('demo')});
 render();
 </script>
 </body>
