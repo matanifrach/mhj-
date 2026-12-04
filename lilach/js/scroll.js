@@ -130,15 +130,6 @@
           onEnter: b => gsap.to(b, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: 'auto' })
         });
 
-        // barely-there drift on product photos (+-3.5%)
-        $$('.ws-img').forEach(img => {
-          ScrollTrigger.create({
-            trigger: img.closest('.ws'), start: 'top bottom', end: 'bottom top',
-            onUpdate: self => img.style.setProperty('--py', ((self.progress - 0.5) * 7).toFixed(2) + '%')
-          });
-        });
-        c.add(() => () => $$('.ws-img').forEach(i => i.style.setProperty('--py', '0%')));
-
         // store tabs: the visible products wave in after every filter
         const onTab = () => requestAnimationFrame(() => {
           const vis = $$('.ws').filter(w => !w.hidden);
