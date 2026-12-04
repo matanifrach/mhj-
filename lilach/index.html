@@ -567,6 +567,10 @@
   @media(max-width:800px){.ws-media{height:76px}.ws-media::after{font-size:.66rem;bottom:10px;left:12px}.ws-media::before{inset:auto 12px 12px 12px}}
   @media(prefers-reduced-motion:reduce){.hero-shade{display:none}}
   .menu a{white-space:nowrap}
+  /* more reviews */
+  .quotes-more{display:none;margin:32px auto 0}
+  .js .quotes-more{display:table;font:inherit;font-weight:700;padding:13px 28px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .js .quotes:not(.all) .quote:nth-child(n+4){display:none}
   /* faq */
   .faq-list{max-width:760px;margin:0 auto;border-top:1.5px solid var(--ink)}
   .faq-list details{border-bottom:1px solid var(--line)}
@@ -838,7 +842,7 @@
         <h2 class="h2">מילים חמות מהסטודיו</h2>
         <p class="lead">ביקורות אמיתיות מגוגל</p>
       </div>
-      <div class="quotes">
+      <div class="quotes" id="quotes">
         <blockquote class="quote clamp reveal">
           <div class="stars" role="img" aria-label="דירוג 5 מתוך 5 כוכבים">★★★★★</div>
           <p>חגגנו יום הולדת שבעים לחמותי בסדנה משפחתית. היה לנו ערב מיוחד של גיבוש, חיבור ונוכחות משפחתית. צחקנו, התרגשנו ובעיקר היינו כולנו ביחד. העניקנו מתנה נהדרת לחמותי עם סיפורים מכל תקופות חייה ויצאנו עם תוצרים נפלאים ויפים שנשארים כזיכרון מתוק לחוויה הנהדרת.</p>
@@ -876,6 +880,7 @@
           <div class="who"><span class="ini">ה</span><div><strong>הדר ארליך</strong><small>ביקורת בגוגל</small></div></div>
         </blockquote>
       </div>
+      <button class="quotes-more" id="quotesMore" type="button" aria-expanded="false" aria-controls="quotes">עוד ביקורות</button>
     </div>
   </section>
 
@@ -1126,6 +1131,17 @@
     if (a) a.setAttribute('aria-current', 'true');
   }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(x => navIO.observe(x));
+
+  // show the rest of the reviews
+  const quotesMore = document.getElementById('quotesMore');
+  quotesMore.addEventListener('click', () => {
+    const box = document.getElementById('quotes'), open = box.classList.toggle('all');
+    quotesMore.setAttribute('aria-expanded', String(open));
+    quotesMore.textContent = open ? 'פחות ביקורות' : 'עוד ביקורות';
+    if (open) box.querySelectorAll('.quote:nth-child(n+4)').forEach(q => q.classList.add('show'));
+    else quotesMore.scrollIntoView({ block: 'center' });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  });
 
   // read more in reviews
   document.querySelectorAll('.quote .more').forEach(b => b.addEventListener('click', () => {
