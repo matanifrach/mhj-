@@ -165,13 +165,15 @@
   .kinds-head h3{font-size:clamp(1.8rem,3.4vw,2.4rem)}
   .kinds-head p{color:var(--muted)}
   .kinds{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .kind a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;text-decoration:none;background:var(--espresso);color:var(--cream);border-radius:22px;padding:34px 18px 26px;height:100%;transition:transform .35s var(--ease),background .35s}
-  .kind a:hover{transform:translateY(-5px);background:var(--terra-dark)}
+  .kind-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:var(--espresso);color:var(--cream);border-radius:22px;padding:34px 18px 24px;height:100%;transition:transform .35s var(--ease)}
+  .kind-card:hover{transform:translateY(-5px)}
   .kind-ic{width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center}
   .kind-ic .icon{width:32px;height:32px}
   .kind strong{font-family:var(--serif);font-weight:500;font-size:1.45rem}
-  .kind-cta{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;font-weight:700;color:#f0b9a0}
-  .kind-cta .icon{width:16px;height:16px}
+  .kind-book{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;background:var(--cream);color:var(--terra-dark);font-weight:700;font-size:.98rem;text-decoration:none;padding:10px 22px;border-radius:999px;transition:background .25s,transform .25s var(--ease)}
+  .kind-book:hover{background:#fff;transform:scale(1.04)}
+  .kind-ask{font-size:.88rem;color:#f0b9a0;text-underline-offset:3px}
+  .kind-ask:hover{color:#fff}
   .notsure{margin-top:50px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:1.5px dashed var(--terra);border-radius:22px;padding:28px 32px}
   .notsure p{font-size:1.15rem;max-width:620px}
   @media(max-width:980px){.aud-grid{grid-template-columns:repeat(2,1fr)}.kinds{grid-template-columns:repeat(2,1fr)}}
@@ -184,12 +186,14 @@
     .aud h3{font-size:1.12rem;line-height:1.25}
     .aud p{font-size:.9rem;line-height:1.5}
     .kinds{gap:10px}
-    .kind a{padding:24px 12px 20px}
+    .kind-card{padding:22px 10px 18px;gap:10px}
+    .kind-book{padding:9px 14px;font-size:.9rem}
+    .kind-ask{font-size:.8rem}
     .kind strong{font-size:1.2rem}
     .notsure{padding:24px 20px}.notsure .btn{width:100%}
   }
   html.hc .aud-ic{background:#000}
-  html.hc .kind a{background:#000}
+  html.hc .kind-card{background:#000}
 
   /* ABOUT */
   .about{background:var(--paper)}
@@ -291,6 +295,54 @@
   form .btn{width:100%;margin-top:4px}
   form .note{font-size:.85rem;color:#a99d92;text-align:center}
   @media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:50px}form{padding:26px}}
+
+
+  /* BOOKING DRAWER */
+  .book{position:fixed;inset:0 auto 0 0;width:min(480px,100%);height:100%;max-height:100%;max-width:100%;margin:0;border:none;padding:0;background:var(--paper);color:var(--ink);box-shadow:20px 0 60px -20px rgba(0,0,0,.35);overflow:hidden}
+  .book[open]{display:flex;flex-direction:column;animation:bookIn .45s var(--ease)}
+  .book::backdrop{background:rgba(44,33,27,.55)}
+  @keyframes bookIn{from{transform:translateX(-100%)}to{transform:none}}
+  .book form{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;gap:0;height:100%}
+  .book-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 26px 14px;border-bottom:1px solid var(--line)}
+  .book-head h2{font-size:1.7rem}
+  .book-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--cream);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .book-x .icon{width:20px;height:20px}
+  .book-steps{list-style:none;display:flex;gap:6px;padding:14px 26px 0;font-size:.85rem;font-weight:700;color:var(--muted)}
+  .book-steps li{flex:1;border-top:3px solid var(--line);padding-top:6px}
+  .book-steps li.done,.book-steps li[aria-current]{border-color:var(--terra);color:var(--terra-dark)}
+  .book-body{flex:1;overflow-y:auto;padding:18px 26px 10px;display:grid;gap:16px;align-content:start}
+  .book-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .book .field label{color:var(--ink)}
+  .book .field input,.book .field select,.book .field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cdbba6;background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;text-align:right;direction:rtl}
+  .book .field input::placeholder,.book .field textarea::placeholder{color:var(--muted)}
+  .book .field input:focus,.book .field select:focus,.book .field textarea:focus{outline:2px solid var(--terra);outline-offset:1px;border-color:var(--terra);background:#fff}
+  .book .field textarea{min-height:80px}
+  .book .req{color:var(--terra)}
+  .book .hint{font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.4}
+  .book .consent{color:var(--ink)}
+  .book .consent a{color:var(--terra-dark)}
+  .book .consent input{accent-color:var(--terra)}
+  .gift-for[hidden],.book form[hidden]{display:none}
+  .book-foot{padding:14px 26px 20px;border-top:1px solid var(--line);background:var(--cream);display:grid;gap:10px}
+  .book-sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+  .book-sum strong{font-family:var(--serif);font-size:1.6rem;color:var(--terra-dark)}
+  .book-fine{font-size:.85rem;color:var(--muted);line-height:1.45}
+  .book .btn{width:100%;margin:0}
+  .book .btn[disabled]{opacity:.7;cursor:wait}
+  .book .note{font-size:.8rem;color:var(--muted);text-align:center}
+  .book-err{background:#fbe9e3;color:#7a2c10;border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .book-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:40px 30px}
+  .book-done[hidden]{display:none}
+  .book-done:focus{outline:none}
+  .book-done .ok{width:76px;height:76px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center}
+  .book-done .ok .icon{width:36px;height:36px;stroke-width:2.4}
+  .book-done h2{font-size:2rem}
+  .book-done p{color:var(--muted)}
+  .book-done .btn{width:100%}
+  .book-done .linkbtn{background:none;border:0;font:inherit;color:var(--terra-dark);text-decoration:underline;cursor:pointer}
+  @media(max-width:600px){.book{width:100%;box-shadow:none}.book-head,.book-body,.book-foot{padding-right:18px;padding-left:18px}.book-steps{padding:12px 18px 0}}
+  html.hc .book .field label,html.hc .book .consent,html.hc .book .note,html.hc .book .hint,html.hc .book-fine{color:#000}
+  html.hc .book .field input,html.hc .book .field select,html.hc .book .field textarea{background:#fff;color:#000;border-color:#000}
 
   /* FOOTER */
   footer{background:var(--espresso-deep);color:#a99d92;padding:60px 0 30px;font-size:.95rem}
@@ -408,6 +460,7 @@
   <symbol id="i-clay" viewBox="0 0 24 24"><path d="M8 3h8M9 3c0 3-4 4-4 9a7 7 0 0 0 14 0c0-5-4-6-4-9"/><path d="M6 13h12"/></symbol>
   <symbol id="i-swirl" viewBox="0 0 24 24"><path d="M12 12a2 2 0 1 1 2-2c0 3-3 5-6 5a5 5 0 0 1-5-5c0-4 3.5-7 8-7a8 8 0 0 1 8 8c0 5-4 9-9 9"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15c2-4 3.5-6 4-6s2 4 4 6"/><circle cx="9" cy="8.5" r="1"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
@@ -425,7 +478,7 @@
       <li><a href="#reviews">ביקורות</a></li>
       <li><a href="#contact">צרו קשר</a></li>
     </ul>
-    <a class="btn sm nav-cta" href="#contact">לתיאום סדנה</a>
+    <a class="btn sm nav-cta" href="#contact" data-book="">להזמנת סדנה</a>
     <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </nav>
 </header>
@@ -490,13 +543,13 @@
 
       <div class="kinds-head reveal">
         <h3>סוגי הסדנאות</h3>
-        <p>לחצו על סדנה כדי לשאול עליה ישירות בוואטסאפ</p>
+        <p>בוחרים סדנה, ממלאים פרטים ומשריינים מקום. ויש לכם שאלה? אני בוואטסאפ</p>
       </div>
       <ul class="kinds">
-        <li class="kind reveal"><a href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA" target="_blank" rel="noopener"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-clay"/></svg></span><strong>קרמיקה משפחתית</strong><span class="kind-cta">לשאול על הסדנה <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
-        <li class="kind reveal"><a href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%91%D7%95%D7%98%D7%A0%D7%99%D7%AA" target="_blank" rel="noopener"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><strong>סדנה בוטנית</strong><span class="kind-cta">לשאול על הסדנה <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
-        <li class="kind reveal"><a href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%9E%D7%A8%D7%91%D7%9C%D7%99%D7%A0%D7%92" target="_blank" rel="noopener"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-swirl"/></svg></span><strong>מרבלינג</strong><span class="kind-cta">לשאול על הסדנה <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
-        <li class="kind reveal"><a href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1" target="_blank" rel="noopener"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg></span><strong>סדנת הדפס</strong><span class="kind-cta">לשאול על הסדנה <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
+        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-clay"/></svg></span><strong>קרמיקה משפחתית</strong><a class="kind-book" href="#contact" data-book="קרמיקה משפחתית">להזמנת מקום<span class="sr-only">: קרמיקה משפחתית</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%A7%D7%94%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על קרמיקה משפחתית (נפתח בחלון חדש)</span></a></div></li>
+        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><strong>סדנה בוטנית</strong><a class="kind-book" href="#contact" data-book="סדנה בוטנית">להזמנת מקום<span class="sr-only">: סדנה בוטנית</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%91%D7%95%D7%98%D7%A0%D7%99%D7%AA" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על סדנה בוטנית (נפתח בחלון חדש)</span></a></div></li>
+        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-swirl"/></svg></span><strong>מרבלינג</strong><a class="kind-book" href="#contact" data-book="מרבלינג">להזמנת מקום<span class="sr-only">: מרבלינג</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%9E%D7%A8%D7%91%D7%9C%D7%99%D7%A0%D7%92" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על מרבלינג (נפתח בחלון חדש)</span></a></div></li>
+        <li class="kind reveal"><div class="kind-card"><span class="kind-ic"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg></span><strong>סדנת הדפס</strong><a class="kind-book" href="#contact" data-book="סדנת הדפס">להזמנת מקום<span class="sr-only">: סדנת הדפס</span></a><a class="kind-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1" target="_blank" rel="noopener">או לשאול בוואטסאפ<span class="sr-only"> על סדנת הדפס (נפתח בחלון חדש)</span></a></div></li>
       </ul>
 
       <div class="notsure reveal">
@@ -629,7 +682,7 @@
           <h2>מתכננים אירוע? בואו ניצור אותו יחד</h2>
           <p>ספרו לי מה אתם חוגגים, ואבנה לכם סדנה שתיזכר.</p>
         </div>
-        <a class="btn" href="#contact">לתיאום סדנה</a>
+        <a class="btn" href="#contact" data-book="">להזמנת סדנה</a>
       </div>
     </div>
   </div>
@@ -708,10 +761,70 @@
 <a class="wa-float" id="waFloat" href="https://wa.me/972559500750" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg><span class="sr-only"> (נפתח בחלון חדש)</span></a>
 </aside>
 
+<dialog class="book" id="book" aria-labelledby="bookTitle">
+  <form name="booking" id="bookForm" method="POST" action="/booked.html" data-netlify="true" netlify-honeypot="bot-field">
+    <div class="book-head">
+      <h2 id="bookTitle">הזמנת סדנה</h2>
+      <button type="button" class="book-x" data-close aria-label="סגירת חלון ההזמנה"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ol class="book-steps" aria-label="שלבי ההזמנה">
+      <li class="done">בחירת סדנה</li>
+      <li aria-current="step">פרטים</li>
+      <li>מקדמה</li>
+    </ol>
+    <div class="book-body">
+      <input type="hidden" name="form-name" value="booking">
+      <p hidden><label>לא למלא: <input name="bot-field"></label></p>
+      <p class="note" style="text-align:right">שדות המסומנים ב-<span class="req" aria-hidden="true">*</span> הם שדות חובה</p>
+      <div class="field"><label for="b-ws">איזו סדנה? <span class="req" aria-hidden="true">*</span></label>
+        <select id="b-ws" name="workshop" required>
+            <option value="">בחרו סדנה</option>
+            <option>קרמיקה משפחתית</option>
+            <option>סדנה בוטנית</option>
+            <option>מרבלינג</option>
+            <option>סדנת הדפס</option>
+            <option>יום הולדת או אירוע משפחתי</option>
+            <option>בר או בת מצווה</option>
+            <option>גיבוש צוות או קבוצה</option>
+            <option>עוד לא בטוחים, תעזרי לנו לבחור</option>
+        </select></div>
+      <div class="book-row">
+        <div class="field"><label for="b-date">תאריך מועדף <span class="req" aria-hidden="true">*</span></label><input id="b-date" type="date" name="date" required></div>
+        <div class="field"><label for="b-time">שעה מועדפת</label>
+          <select id="b-time" name="time"><option>גמיש</option><option>בוקר</option><option>צהריים</option><option>ערב</option></select></div>
+      </div>
+      <div class="field"><label for="b-count">כמה משתתפים? <span class="req" aria-hidden="true">*</span></label><input id="b-count" type="number" name="participants" inputmode="numeric" min="1" max="150" placeholder="למשל 12" required><p class="hint">הערכה מספיקה, אפשר לעדכן בהמשך</p></div>
+      <div class="field"><label for="b-name">שם מלא <span class="req" aria-hidden="true">*</span></label><input id="b-name" type="text" name="name" autocomplete="name" required></div>
+      <div class="book-row">
+        <div class="field"><label for="b-phone">טלפון <span class="req" aria-hidden="true">*</span></label><input id="b-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" dir="rtl" pattern="^(\+972[\-\s]?|0)[2-9][\d\-\s]{7,11}$" required></div>
+        <div class="field"><label for="b-email">מייל <span class="req" aria-hidden="true">*</span></label><input id="b-email" type="email" name="email" autocomplete="email" dir="ltr" required></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="b-gift" name="gift" value="כן"> <span>זו מתנה למישהו אחר 🎁</span></label>
+      <div class="field gift-for" id="giftFor" hidden><label for="b-giftfor">למי המתנה?</label><input id="b-giftfor" type="text" name="gift-for" placeholder="למשל: לאמא, ליום הולדת 60"></div>
+      <div class="field"><label for="b-notes">משהו שחשוב שאדע?</label><textarea id="b-notes" name="notes" placeholder="גילאי המשתתפים, אירוע מיוחד, צרכי נגישות"></textarea></div>
+    </div>
+    <div class="book-foot">
+      <div class="book-sum"><span>מקדמה לשריון המקום</span><strong>₪300</strong></div>
+      <p class="book-fine">היתרה משולמת ביום הסדנה. אם התאריך לא מתאים, המקדמה חוזרת במלואה.</p>
+      <label class="consent"><input type="checkbox" id="b-consent" name="privacy-consent" value="yes" required> <span>קראתי את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות<span class="sr-only"> (נפתח בחלון חדש)</span></a> ואני מאשר/ת את שמירת הפרטים לצורך ההזמנה <span class="req" aria-hidden="true">*</span></span></label>
+      <p class="book-err" id="bookErr" role="alert" hidden></p>
+      <button class="btn" type="submit" id="bookSubmit">שליחת ההזמנה</button>
+      <p class="note" id="bookNote">לילך תאשר את התאריך ותשלח לכם קישור לתשלום המקדמה</p>
+    </div>
+  </form>
+  <div class="book-done" id="bookDone" tabindex="-1" hidden>
+    <span class="ok"><svg class="icon" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <h2>ההזמנה התקבלה!</h2>
+    <p>אבדוק את התאריך ואחזור אליכם בהקדם עם אישור וקישור לתשלום המקדמה.</p>
+    <a class="btn" id="bookWa" href="https://wa.me/972559500750" target="_blank" rel="noopener"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg>רוצים לזרז? שלחו לי בוואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+    <button type="button" class="linkbtn" data-close>חזרה לאתר</button>
+  </div>
+</dialog>
+
 <nav class="mbar" aria-label="יצירת קשר מהירה">
   <a href="https://wa.me/972559500750" target="_blank" rel="noopener" class="mbar-wa"><svg class="icon fill" aria-hidden="true"><use href="#i-wa"/></svg>וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>
   <a href="tel:+972559500750"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>חיוג</a>
-  <a href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>פנייה</a>
+  <a href="#contact" data-book=""><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>הזמנה</a>
 </nav>
 
 <script>
@@ -795,17 +908,66 @@
     b.setAttribute('aria-expanded', String(!open));
   }));
 
+  // booking drawer
+  // כשיהיה קישור תשלום מ-PayPlus: מדביקים אותו כאן בין המרכאות, והכפתור יעביר ישר לתשלום המקדמה
+  const PAY_URL = '';
+  const dlg = document.getElementById('book'), bf = document.getElementById('bookForm'), done = document.getElementById('bookDone');
+  const bSubmit = document.getElementById('bookSubmit'), bErr = document.getElementById('bookErr');
+  if (PAY_URL) { bSubmit.textContent = 'לתשלום מקדמה ₪300'; document.getElementById('bookNote').textContent = 'התשלום מתבצע בדף מאובטח של חברת הסליקה'; }
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  bf.date.min = new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  function openBook(ws) {
+    bf.hidden = false; done.hidden = true; bErr.hidden = true;
+    if (ws) bf.workshop.value = ws;
+    dlg.showModal();
+    (ws ? bf.date : bf.workshop).focus();
+  }
+  if (typeof dlg.showModal === 'function') {
+    document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => {
+      e.preventDefault(); setMenu(false); openBook(el.dataset.book);
+    }));
+  }
+  dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const gift = document.getElementById('b-gift'), giftFor = document.getElementById('giftFor');
+  gift.addEventListener('change', () => { giftFor.hidden = !gift.checked; });
+  bf.addEventListener('submit', async e => {
+    e.preventDefault();
+    bErr.hidden = true; bSubmit.disabled = true; const label = bSubmit.textContent; bSubmit.textContent = 'שולח...';
+    const fd = new FormData(bf);
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() });
+      if (!r.ok) throw new Error(r.status);
+      if (PAY_URL) { location.href = PAY_URL; return; }
+      const msg = `היי לילך, שלחתי הזמנה דרך האתר:\n${fd.get('workshop')}\nתאריך מועדף: ${fd.get('date').split('-').reverse().join('/')} (${fd.get('time')})\nמשתתפים: ${fd.get('participants')}\nשם: ${fd.get('name')}`;
+      document.getElementById('bookWa').href = 'https://wa.me/972559500750?text=' + encodeURIComponent(msg);
+      bf.reset(); giftFor.hidden = true; bf.hidden = true; done.hidden = false; done.focus();
+    } catch (err) {
+      bErr.innerHTML = 'משהו השתבש בשליחה. נסו שוב, או <a href="https://wa.me/972559500750" target="_blank" rel="noopener">שלחו לי בוואטסאפ</a>.';
+      bErr.hidden = false;
+    } finally { bSubmit.disabled = false; bSubmit.textContent = label; }
+  });
+
   // form validation messages in Hebrew
   const msgs = {
     'f-name': { valueMissing: 'נא למלא שם' },
-    'f-phone': { valueMissing: 'נא למלא מספר טלפון', patternMismatch: 'נא למלא מספר טלפון תקין, למשל 050-1234567' }
+    'f-phone': { valueMissing: 'נא למלא מספר טלפון', patternMismatch: 'נא למלא מספר טלפון תקין, למשל 050-1234567' },
+    'b-ws': { valueMissing: 'נא לבחור סדנה' },
+    'b-date': { valueMissing: 'נא לבחור תאריך מועדף', rangeUnderflow: 'נא לבחור תאריך מחר והלאה' },
+    'b-count': { valueMissing: 'נא למלא מספר משתתפים משוער', rangeUnderflow: 'צריך לפחות משתתף אחד', rangeOverflow: 'לקבוצות גדולות במיוחד כתבו לי בוואטסאפ' },
+    'b-name': { valueMissing: 'נא למלא שם' },
+    'b-phone': { valueMissing: 'נא למלא מספר טלפון', patternMismatch: 'נא למלא מספר טלפון תקין, למשל 050-1234567' },
+    'b-email': { valueMissing: 'נא למלא כתובת מייל', typeMismatch: 'נא למלא כתובת מייל תקינה, למשל name@gmail.com' }
   };
-  document.querySelectorAll('form[name="contact"] input').forEach(el => {
+  document.querySelectorAll('form input, form select, form textarea').forEach(el => {
     el.addEventListener('invalid', () => {
       const m = msgs[el.id] || {};
       if (el.type === 'checkbox') el.setCustomValidity('נא לאשר את מדיניות הפרטיות כדי לשלוח');
       else if (el.validity.valueMissing) el.setCustomValidity(m.valueMissing || 'נא למלא את השדה');
       else if (el.validity.patternMismatch) el.setCustomValidity(m.patternMismatch || 'הערך אינו תקין');
+      else if (el.validity.typeMismatch) el.setCustomValidity(m.typeMismatch || 'הערך אינו תקין');
+      else if (el.validity.rangeUnderflow) el.setCustomValidity(m.rangeUnderflow || 'הערך קטן מדי');
+      else if (el.validity.rangeOverflow) el.setCustomValidity(m.rangeOverflow || 'הערך גדול מדי');
     });
     el.addEventListener('input', () => el.setCustomValidity(''));
     el.addEventListener('change', () => el.setCustomValidity(''));
