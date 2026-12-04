@@ -14,8 +14,18 @@ const FILES = (() => {
   const IN_PAGE = ['mp4','m4v','webm','mov','mp3','m4a','wav','aac','ogg','oga','opus','flac','jpg','jpeg','png','gif','webp','bmp','pdf','txt'];
   const kindOf = ext => Object.keys(TYPES).find(k => TYPES[k].ext.includes(ext)) || 'other';
   const extOf = n => (n.split('.').pop() || '').toLowerCase();
+  // שמות של וואטסאפ ומצלמות הופכים לשם שסבתא מבינה
+  const WA = { VID: 'סרטון מוואטסאפ', IMG: 'תמונה מוואטסאפ', PTT: 'הודעה קולית מוואטסאפ', AUD: 'הקלטה מוואטסאפ', DOC: 'מסמך מוואטסאפ' };
+  function prettyTitle(name) {
+    const base = name.replace(/\.[^.]+$/, '');
+    const m = base.match(/^(VID|IMG|PTT|AUD|DOC)-\d{8}-WA\d+/i);
+    if (m) return WA[m[1].toUpperCase()];
+    if (/^(IMG|VID|DSC|MOV|PXL)[_-]?\d/i.test(base)) return /^(VID|MOV)/i.test(base) ? 'סרטון מהטלפון' : 'תמונה מהטלפון';
+    return base;
+  }
 
-  let root = null, items = [], filter = 'all', query = '', demo = false, loading = false;
+  let root = null, items = [], idx = [], filter = 'all', query = '', demo = false, loading = false;
+  const setItems = list => { items = list; idx = SMART.index(items); };
   const $ = s => document.querySelector(s);
 
   /* ---------- שמירת התיקייה (IndexedDB) ---------- */
@@ -40,21 +50,22 @@ const FILES = (() => {
       if (kind === 'other') continue;
       let date = 0, size = 0;
       try { const f = await h.getFile(); date = f.lastModified; size = f.size; } catch {}
-      out.push({ name, title: name.replace(/\.[^.]+$/, ''), ext, kind, path: [...path, name], h, date, size });
+      out.push({ name, title: prettyTitle(name), ext, kind, path: [...path, name], h, date: SMART.dateFromName(name) || date, size });
     }
     return out;
   }
 
   async function load(silent = false) {
-    if (demo) { items = demoItems(); return draw(); }
+    if (demo) { setItems(demoItems()); return draw(); }
     if (!('showDirectoryPicker' in window)) return state('nosupport');
     root = root || await getRoot().catch(() => null);
     if (!root) return state('setup');
     let p = await root.queryPermission({ mode: 'read' });
     if (p !== 'granted') return state('permission');
     if (!silent) { loading = true; state('loading'); }
-    try { items = await scan(root); } catch { items = []; }
-    loading = false; items.sort((a, b) => b.date - a.date); draw();
+    let list = []; try { list = await scan(root); } catch {}
+    list.sort((a, b) => b.date - a.date); setItems(list);
+    loading = false; draw();
   }
 
   /* ---------- מצבים ---------- */
@@ -98,10 +109,11 @@ const FILES = (() => {
 
   function draw() {
     if (loading) return;
-    document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c.dataset.f === filter));
-    const q = query.trim().toLowerCase();
-    const list = items.filter(it => (filter === 'all' || it.kind === filter) && (!q || it.name.toLowerCase().includes(q)));
-    $('#fInfo').textContent = list.length ? (q ? `מצאתי ${list.length} קבצים עם "${query.trim()}"` : `${list.length} קבצים, החדשים למעלה`) : '';
+    const r = SMART.search(idx, query);
+    const list = r.results.filter(it => filter === 'all' || it.kind === filter);
+    const shownType = filter !== 'all' ? filter : (r.types.length === 1 ? r.types[0] : 'all');
+    document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('on', c.dataset.f === shownType));
+    explain(r, list.length);
     if (!list.length) return state('empty');
     const box = $('#fGrid'); box.innerHTML = '';
     list.slice(0, 300).forEach(it => {
@@ -124,6 +136,35 @@ const FILES = (() => {
     } catch {}
   }), { rootMargin: '200px' }) : null;
   function thumb(card, it) { if (io) { card._it = it; io.observe(card); } }
+
+  // שורה קטנה שמסבירה מה החיפוש הבין
+  function explain(r, n) {
+    const el = $('#fInfo'); el.innerHTML = '';
+    if (!query.trim()) { el.textContent = n ? `${n} קבצים, החדשים למעלה` : ''; return; }
+    const parts = [];
+    r.types.forEach(t => parts.push(TYPES[t].ic + ' ' + TYPES[t].name));
+    if (r.dateLabel) parts.push('📅 ' + r.dateLabel);
+    if (r.fixed) parts.push('"' + r.fixed + '"');
+    let txt = n ? (r.partial ? '🤔 לא מצאתי בדיוק, הנה הכי קרובים' : `✅ מצאתי ${n}`) : '';
+    if (parts.length) txt += (txt ? ' · ' : '') + 'חיפשתי: ' + parts.join(' + ');
+    if (r.fixed) txt += ' · (המקלדת הייתה באנגלית, תיקנתי 😉)';
+    el.textContent = txt;
+  }
+
+  /* ---------- חיפוש בקול ---------- */
+  function setupVoice() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = $('#fMic');
+    if (!SR || !btn) return;
+    btn.hidden = false;
+    btn.onclick = () => {
+      const rec = new SR(); rec.lang = 'he-IL'; rec.interimResults = true;
+      btn.classList.add('rec'); toast('🎤 מקשיבה... תגידי מה לחפש', 4000);
+      rec.onresult = e => { query = [...e.results].map(x => x[0].transcript).join(' '); $('#fq').value = query; draw(); };
+      rec.onerror = () => toast('לא שמעתי טוב, נסי שוב 🙂');
+      rec.onend = () => btn.classList.remove('rec');
+      try { rec.start(); } catch { btn.classList.remove('rec'); }
+    };
+  }
 
   /* ---------- פתיחה ---------- */
   function openInWindows(it) {
@@ -176,7 +217,8 @@ const FILES = (() => {
     $('#fBack').onclick = close;
     $('#pBack').onclick = closePlayer;
     $('#pPlay').onclick = () => { const m = $('#pStage').querySelector('video,audio'); if (m) m.paused ? m.play() : m.pause(); };
-    $('#fq').oninput = e => { query = e.target.value; draw(); };
+    let t; $('#fq').oninput = e => { query = e.target.value; clearTimeout(t); t = setTimeout(draw, 120); };
+    setupVoice();
     document.querySelectorAll('.fchip').forEach(c => c.onclick = () => { filter = c.dataset.f; draw(); });
     $('#fFolder').onclick = () => { location.href = 'savta:folder'; };
     $('#fReconnect') && ($('#fReconnect').onclick = connect);
@@ -191,7 +233,9 @@ const FILES = (() => {
       ['דפי בגינה', 'jpg', 'image', 6], ['טיול לכנרת', 'mov', 'video', 12],
       ['שיר לסבא יוסי', 'm4a', 'audio', 20], ['רשימת טלפונים', 'docx', 'doc', 40],
       ['ההופעה של דניאל', 'mp4', 'video', 60], ['הקלטה 12', 'wav', 'audio', 90],
-    ].map(([t, ext, kind, n]) => ({ name: t + '.' + ext, title: t, ext, kind, path: [t + '.' + ext], h: null, date: d(n), size: 0 }));
+      ['VID-20231225-WA0003', 'mp4', 'video', 300], ['PTT-20240512-WA0001', 'opus', 'audio', 200],
+      ['סרטון 1', 'mp4', 'video', 400, 'החתונה של דניאל'],
+    ].map(([t, ext, kind, n, folder]) => ({ name: t + '.' + ext, title: prettyTitle(t + '.' + ext), ext, kind, path: [...(folder ? [folder] : []), t + '.' + ext], h: null, date: SMART.dateFromName(t) || d(n), size: 0 }));
   }
 
   return { init, open, close, connect, TYPES };

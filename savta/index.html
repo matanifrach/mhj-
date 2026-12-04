@@ -87,12 +87,16 @@
   .back:hover,.back:focus-visible{outline:.35rem solid var(--focus);outline-offset:.2rem}
   .topbar h1{margin:0;font-size:2.4rem;flex:1}
   .ghost{border:3px solid var(--line);background:#fff;border-radius:1rem;font:inherit;font-size:1.1rem;padding:.5rem 1rem;cursor:pointer;color:var(--muted)}
-  .fsearch{width:100%;font:inherit;font-size:1.5rem;padding:.8rem 1.2rem;border-radius:1rem;border:3px solid var(--line);background:#fff;user-select:text}
+  .frow{display:flex;gap:.8rem}
+  .mic{border:0;border-radius:1rem;background:#e8a317;color:#fff;font-size:2rem;padding:0 1.3rem;cursor:pointer}
+  .mic.rec{background:var(--help);animation:pulse 1s infinite}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  .fsearch{flex:1;width:100%;font:inherit;font-size:1.5rem;padding:.8rem 1.2rem;border-radius:1rem;border:3px solid var(--line);background:#fff;user-select:text}
   .fsearch:focus{outline:none;border-color:var(--focus)}
   .chips{display:flex;gap:.8rem;flex-wrap:wrap}
   .fchip{border:3px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:1.4rem;font-weight:700;padding:.5rem 1.3rem;cursor:pointer}
   .fchip.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
-  .finfo{font-size:1.2rem;color:var(--muted);min-height:1.4em}
+  .finfo{font-size:1.35rem;font-weight:600;color:#3a3a44;min-height:1.4em}
   .fgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));grid-auto-rows:max-content;gap:1rem;padding:.3rem}
   .fcard{border:3px solid var(--line);background:#fff;border-radius:1.2rem;padding:.8rem;cursor:pointer;font:inherit;
     display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
@@ -145,7 +149,10 @@
     <h1>📁 הקבצים שלי</h1>
     <button class="ghost" id="fFolder" title="פתיחה בסייר הקבצים">פתיחה בתיקייה</button>
   </div>
-  <input class="fsearch" id="fq" type="search" placeholder="🔍 מה את מחפשת? למשל: יום הולדת" autocomplete="off">
+  <div class="frow">
+    <input class="fsearch" id="fq" type="search" placeholder="🔍 כתבי מה את מחפשת, אפילו חלק מהמילה" autocomplete="off">
+    <button class="mic" id="fMic" hidden title="חיפוש בקול">🎤</button>
+  </div>
   <div class="chips">
     <button class="fchip" data-f="all">הכל</button>
     <button class="fchip" data-f="video">🎬 סרטונים</button>
@@ -213,6 +220,7 @@
   </div>
 </div>
 
+<script src="search.js"></script>
 <script src="files.js"></script>
 <script>
 const CITIES = {
