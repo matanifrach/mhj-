@@ -58,7 +58,7 @@
   .blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.55}
   .blob.b1{width:260px;height:260px;background:#f3c7a8;top:20px;left:-80px}
   .blob.b2{width:160px;height:160px;background:#cfe0cf;bottom:10px;right:8%}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-photo{max-width:340px;margin-inline:auto;order:-1}.hero{padding-top:40px}}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-photo{width:min(300px,80%);margin-inline:auto;order:-1}.hero{padding-top:40px}}
 
   /* SECTIONS */
   section{padding:90px 0}
@@ -69,7 +69,9 @@
   /* ABOUT */
   .about{background:#fff}
   .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
-  .about-img{aspect-ratio:1;border-radius:var(--radius);background:var(--sand);display:grid;place-items:center;color:var(--muted);font-weight:600;text-align:center;padding:20px;transform:rotate(-2deg)}
+  .about-img{background:#fff;border-radius:var(--radius);padding:12px 12px 14px;box-shadow:0 20px 40px rgba(47,42,38,.12);transform:rotate(-2deg)}
+  .about-img img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .about-img figcaption{text-align:center;color:var(--muted);font-weight:600;margin-top:10px}
   .about h2{font-family:'Karantina',sans-serif;font-size:3rem;line-height:1;margin-bottom:18px}
   .about p+p{margin-top:14px}
   @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
@@ -157,8 +159,7 @@
         </div>
       </div>
       <div class="hero-photo reveal">
-        <!-- להחליף בתמונה של לילך: <img src="lilach.jpg" alt="לילך יונגר"> -->
-        כאן תבוא תמונה של לילך 📷
+        <img src="img/ceramics.jpg" alt="פסלי קרמיקה וכלים בעבודת יד מסדנה של לילך" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -166,7 +167,7 @@
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="wrap about-grid">
-      <div class="about-img reveal">תמונה מסדנה / מהקליניקה 🖌️</div>
+      <figure class="about-img reveal"><img src="img/group.jpg" alt="משתתפי סדנת קרמיקה עם הכלים שיצרו" loading="lazy"><figcaption>סוף סדנה, וכל הכלים שנוצרו בה 🏺</figcaption></figure>
       <div class="reveal">
         <h2>נעים להכיר, אני לילך</h2>
         <p class="todo">[להשלים: כמה משפטים על לילך - הכשרה מקצועית, ניסיון, ולמה היא עושה את מה שהיא עושה.]</p>
