@@ -1,5 +1,5 @@
 ﻿param(
-    [Parameter(Mandatory = $true)][string]$Url,     # הכתובת של מסך הבית, למשל https://xxxx.netlify.app/savta/
+    [Parameter(Mandatory = $true)][string]$Url,     # הכתובת של מסך הבית, למשל https://savta-matan.netlify.app/
     [string]$FolderName = 'הקבצים של סבתא',
     [switch]$NoStartup                                # בלי פתיחה אוטומטית כשהמחשב נדלק
 )

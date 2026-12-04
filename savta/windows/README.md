@@ -5,14 +5,14 @@
 ---
 
 ## לפני שמגיעים אליה
-1. מפרסמים את האתר ב-Netlify ושומרים את הכתובת של מסך הבית, למשל `https://xxxx.netlify.app/savta/`
+1. מפרסמים את האתר ב-Netlify ושומרים את הכתובת של מסך הבית, זה כבר מוכן: `https://savta-matan.netlify.app/`
 2. מעתיקים את התיקייה `savta/windows` לדיסק און קי, או מורידים אותה מגיטהאב במחשב שלה
 
 ## שלב 1: הרצת סקריפט ההתקנה (2 דקות)
 1. פותחים את התיקייה `windows`, לוחצים על שורת הכתובת למעלה, כותבים `powershell` ולוחצים Enter
 2. מריצים (עם הכתובת שלך):
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\install-savta.ps1 -Url "https://xxxx.netlify.app/savta/"
+   powershell -ExecutionPolicy Bypass -File .\install-savta.ps1 -Url "https://savta-matan.netlify.app/"
    ```
    לא צריך הרשאות מנהל. הסקריפט:
    - יוצר תיקייה אחת: `הקבצים של סבתא`
