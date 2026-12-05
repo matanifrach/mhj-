@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lilach-yunger.netlify.app/sitemap.xml
