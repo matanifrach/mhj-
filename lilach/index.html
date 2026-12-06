@@ -590,6 +590,51 @@
   .faq-list p{color:var(--muted);padding:0 4px 20px}
   .faq-list a,.faq-more a{color:var(--terra-dark);text-decoration:underline}
   .faq-more{text-align:center;margin-top:24px}
+  /* workshop details */
+  .ws-desc.ws-long{display:block!important;-webkit-line-clamp:unset;overflow:visible;font-size:.92rem;line-height:1.55}
+  .ws-facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(22px,3vw,36px) 0 0;padding:clamp(10px,1.5vw,18px);background:#f0dfd0;border:1px solid #d9bba5;border-radius:20px}
+  .ws-facts li{display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--paper);border:1px solid #e1cbbc;border-radius:12px;font-size:.92rem;color:var(--ink);line-height:1.5}
+  .ws-facts .icon{flex:none;box-sizing:content-box;width:23px;height:23px;padding:7px;color:var(--terra-dark);background:#f3dfd4;border-radius:10px}
+  .ws-facts strong{display:block;font-size:1.08rem;font-weight:800;margin-bottom:4px}
+  .studio-waze{display:block;color:var(--terra-dark);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:950px){.ws-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){
+    .ws-facts{gap:8px;border-radius:16px}
+    .ws-facts li{flex-direction:column;gap:6px;padding:10px;font-size:.84rem;overflow-wrap:anywhere}
+    .ws-facts strong{font-size:.96rem}
+    .ws-facts .icon{width:19px;height:19px;padding:5px}
+  }
+  .about-intro{font-weight:700;color:var(--ink)}
+  #workshops > .wrap{width:min(1440px,calc(100% - clamp(24px,5vw,72px)))}
+  #workshops .shop-grid{align-items:stretch}
+  #workshops .ws-info > :is(.ws-gallery,.ws-book){margin-top:auto}
+  #workshops .ws-info > .ws-gallery + .ws-book{margin-top:10px}
+  #workshops .ws:has(.ws-gallery details[open]){grid-column:span 2}
+  #workshops .ws:has(.ws-gallery details[open]) .ws-gallery-cover{max-height:260px}
+  #workshops .ws-gallery-extra{grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr));gap:8px}
+  #workshops .ws-gallery-videos{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:8px}
+  @media(max-width:800px){
+    #workshops .ws:has(.ws-gallery details[open]){grid-column:1/-1}
+  }
+  @media(max-width:500px){
+    #workshops .ws-gallery-extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #workshops .ws-gallery-videos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .ws-gallery-cover{aspect-ratio:4/3;background:#e9dfd2;overflow:hidden}
+  .ws-gallery-cover a,.ws-gallery a{display:block;height:100%}
+  .ws-gallery-cover img,.ws-gallery img{display:block;width:100%;height:100%;object-fit:cover}
+  .ws-gallery{margin:6px 0 2px}
+  .ws-gallery-extra{display:grid;gap:5px}
+  .ws-gallery-extra,.ws-gallery-videos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-gallery a{aspect-ratio:1;overflow:hidden;border-radius:6px;background:#e9dfd2}
+  .ws-gallery a:focus-visible,.ws-gallery-cover a:focus-visible{outline:2px solid var(--terra-dark);outline-offset:-2px}
+  .ws-gallery summary{min-height:44px;padding-block:10px;color:var(--terra-dark);cursor:pointer;font-size:.9rem;font-weight:700}
+  .ws-gallery-less,.ws-gallery details[open] .ws-gallery-more{display:none}
+  .ws-gallery details[open] .ws-gallery-less{display:inline}
+  .ws-gallery h4{font-size:.92rem;margin:12px 0 6px}
+  .ws-gallery-videos{display:grid;gap:6px}
+  .ws-gallery video{display:block;width:100%;aspect-ratio:4/3;background:#26221e;border-radius:6px}
+  @media(max-width:500px){.ws-gallery-videos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -721,17 +766,31 @@
           </div>
         </li>
         <li class="ws reveal" data-cat="tech">
-          <div class="ws-media t3" aria-hidden="true"></div>
+          <div class="ws-gallery-cover"><a href="img/workshops/botanical/photo-11.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 11 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-11.jpeg" alt="" loading="lazy" decoding="async"></a></div>
           <div class="ws-info">
-            <h3>סדנה בוטנית</h3>
+            <h3>סדנה בוטנית</h3><p class="ws-desc ws-long">אוספים ומלקטים פרחים, עלים וצמחים, מטביעים אותם בתוך החמר ויוצרים צלחת. כל משתתף מכין 2 כלים לבחירה, וחלק מהזמן מוקדש לצביעה.</p>
+            <div class="ws-gallery" role="group" aria-label="גלריית הסדנה הבוטנית">
+              <details name="workshop-gallery">
+                <summary><span class="ws-gallery-more">לראות עוד תמונות</span><span class="ws-gallery-less">להציג פחות</span></summary>
+                <div class="ws-gallery-extra"><a href="img/workshops/botanical/photo-02.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 2 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-02.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-06.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 6 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-06.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-09.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 9 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-09.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-17.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 17 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-17.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-01.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 1 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-01.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-03.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 3 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-03.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-04.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 4 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-04.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-05.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 5 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-05.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-07.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 7 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-07.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-08.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 8 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-08.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-10.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 10 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-10.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-12.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 12 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-12.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-13.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 13 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-13.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-14.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 14 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-14.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-15.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 15 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-15.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-16.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 16 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-16.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/botanical/photo-18.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 18 מהסדנה הבוטנית בגודל מלא (בחלון חדש)"><img src="img/workshops/botanical/photo-18.jpeg" alt="" loading="lazy" decoding="async"></a></div>
+                <h4>סרטונים מהסדנה</h4>
+                <div class="ws-gallery-videos"><video controls playsinline preload="none" src="img/workshops/botanical/video-01.mp4" aria-label="סרטון 1 מהסדנה הבוטנית"></video><video controls playsinline preload="none" src="img/workshops/botanical/video-02.mp4" aria-label="סרטון 2 מהסדנה הבוטנית"></video><video controls playsinline preload="none" src="img/workshops/botanical/video-03.mp4" aria-label="סרטון 3 מהסדנה הבוטנית"></video><video controls playsinline preload="none" src="img/workshops/botanical/video-04.mp4" aria-label="סרטון 4 מהסדנה הבוטנית"></video><video controls playsinline preload="none" src="img/workshops/botanical/video-05.mp4" aria-label="סרטון 5 מהסדנה הבוטנית"></video><video controls playsinline preload="none" src="img/workshops/botanical/video-06.mp4" aria-label="סרטון 6 מהסדנה הבוטנית"></video><video controls playsinline preload="none" src="img/workshops/botanical/video-07.mp4" aria-label="סרטון 7 מהסדנה הבוטנית"></video></div>
+              </details>
+            </div>
             <a class="btn ws-book" href="#contact" data-book="סדנה בוטנית">להזמנת מקום<span class="sr-only">: סדנה בוטנית</span></a>
             <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%94%20%D7%91%D7%95%D7%98%D7%A0%D7%99%D7%AA" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על סדנה בוטנית (נפתח בחלון חדש)</span></a>
           </div>
         </li>
         <li class="ws reveal" data-cat="tech">
-          <div class="ws-media t1" aria-hidden="true"></div>
+          <div class="ws-gallery-cover"><a href="img/workshops/marbling/photo-02.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 2 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-02.jpeg" alt="" loading="lazy" decoding="async"></a></div>
           <div class="ws-info">
-            <h3>מרבלינג</h3>
+            <h3>מרבלינג</h3><p class="ws-desc ws-long">לוקחים סוגי חמר שונים, שומרים על הצבעוניות הטבעית שלהם, ובטכניקה מיוחדת מערבבים אותם. מכינים כלים ללא הגבלה, בתהליך שלם של יצירת כלים מאפס. כל מרבלינג יוצא שונה ומיוחד, ואין שניים דומים.</p>
+            <div class="ws-gallery" role="group" aria-label="גלריית סדנת המרבלינג">
+              <details name="workshop-gallery">
+                <summary><span class="ws-gallery-more">לראות עוד תמונות</span><span class="ws-gallery-less">להציג פחות</span></summary>
+                <div class="ws-gallery-extra"><a href="img/workshops/marbling/photo-17.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 17 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-17.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-14.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 14 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-14.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-05.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 5 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-05.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-08.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 8 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-08.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-01.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 1 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-01.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-03.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 3 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-03.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-04.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 4 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-04.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-06.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 6 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-06.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-07.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 7 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-07.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-09.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 9 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-09.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-10.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 10 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-10.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-11.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 11 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-11.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-12.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 12 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-12.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-13.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 13 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-13.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-15.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 15 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-15.jpeg" alt="" loading="lazy" decoding="async"></a><a href="img/workshops/marbling/photo-16.jpeg" target="_blank" rel="noopener" aria-label="פתיחת תמונה 16 מסדנת המרבלינג בגודל מלא (בחלון חדש)"><img src="img/workshops/marbling/photo-16.jpeg" alt="" loading="lazy" decoding="async"></a></div>
+              </details>
+            </div>
             <a class="btn ws-book" href="#contact" data-book="מרבלינג">להזמנת מקום<span class="sr-only">: מרבלינג</span></a>
             <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A8%D7%91%D7%9C%D7%99%D7%A0%D7%92" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על מרבלינג (נפתח בחלון חדש)</span></a>
           </div>
@@ -739,11 +798,17 @@
         <li class="ws reveal" data-cat="tech">
           <div class="ws-media t2" aria-hidden="true"></div>
           <div class="ws-info">
-            <h3>סדנת הדפס</h3>
+            <h3>סדנת הדפס</h3><p class="ws-desc ws-long">כל משתתף מקבל 3 כלים מוכנים, ומדפיס עליהם טקסטים ודימויים מתוך מבחר. אפשר גם לחתוך דפים מיוחדים בפאנצ'ים, לעצב את הכלים כרצונכם ולהדביק עליהם את הדימויים והטקסטים.</p>
             <a class="btn ws-book" href="#contact" data-book="סדנת הדפס">להזמנת מקום<span class="sr-only">: סדנת הדפס</span></a>
             <a class="ws-ask" href="https://wa.me/972559500750?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%9C%D7%9A%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A1%D7%93%D7%A0%D7%AA%20%D7%94%D7%93%D7%A4%D7%A1" target="_blank" rel="noopener">יש שאלה? כתבו לי<span class="sr-only"> בוואטסאפ על סדנת הדפס (נפתח בחלון חדש)</span></a>
           </div>
         </li>
+      </ul>
+      <ul class="ws-facts" aria-label="פרטים על הסדנאות">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span><strong>שעתיים</strong>כל סדנה נמשכת</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>שלמה המלך 79</strong>תל אביב</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-clay"/></svg><span><strong>הכלים מוכנים אחרי שבועיים</strong>איסוף מהסטודיו או משלוח בתוספת תשלום</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg><span><strong>כיבוד בסיסי כלול</strong>שתייה חמה, שתייה קלה ועוגיות, עם אפשרות לשדרג לכיבוד מושקע</span></li>
       </ul>
     </div>
   </section>
@@ -814,14 +879,12 @@
           <h2>נעים להכיר, אני לילך</h2>
         </div>
         <blockquote class="vision">״חיפשתי אפשרות אחרת למפגש אמיתי, מקרב וחווייתי.״</blockquote>
-        <p>יש לי סטודיו שמטרתו לחבר בין אנשים דרך יצירה משותפת ולאפשר הזדמנות להכיר בדרך שונה.</p>
-        <p>הסטודיו ממוקם בלב תל אביב, סמוך לכיכר רבין. אזור שבו יש לכאורה אפשרויות רבות למפגשים, אבל הרגשתי שחסרה כאן סביבה טבעית וחיפשתי אפשרות אחרת למפגש אמיתי, מקרב וחווייתי.</p>
-        <p>אני מטפלת, יוצרת ומנחת סדנאות יצירה והתפתחות אישית דרך מפגש יצירתי בחומר לצוותים, מטפלים ומשפחות.</p>
-        <ul class="creds">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>בוגרת המחלקה לעיצוב קרמי בבצלאל</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-brush"/></svg>מטפלת בהבעה ויצירה (M.A)</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>מתמחה בטיפול זוגי ומשפחתי באוניברסיטת תל אביב</li>
-        </ul>
+        <p class="about-intro">שמי לילך יונגר, מטפלת זוגית ומשפחתית, יוצרת ומנחת קבוצות.</p>
+        <p>אני יוצרת ומנחה מרחבים של חיבור, צמיחה והתפתחות דרך מפגש אנושי ויצירה משותפת באדמת חרסית. עבורי, היצירה היא הזדמנות לנוכחות, לחיבור ולביחדנס.</p>
+        <p>במרחב של יצירה נוצרת הזדמנות להפגש להקשיב, לבטא, לגלות לתת מקום לעצמנו ועם אחרים. המפגש עם החומר, מאפשר גילויים חדשים ומפתיעים.</p>
+        <p>אני מאמינה בכוחה של קבוצה, בכוחה של היצירה וביכולת שלנו לצמוח ולהתרפא מתוך מפגש אנושי מגוון. מתוך תחושת אחריות וההבנה שהמציאות שבה אנו חיים מחייבת חשיבה משותפת, אני רואה חשיבות ביצירת שפה, כלים ומרחבים חדשים, המאפשרים לנו להיפגש, ללמוד ולפעול יחד.</p>
+        <p>אני מבקשת ליצור מרחבים המחזיקים מורכבות, מעודדים הקשבה ומאפשרים תנועה בין חיבור לשורשים לבין התחדשות ויצירה של אפשרויות חדשות.</p>
+        <p>בוגרת המחלקה לעיצוב קרמי בבצלאל, בעלת תואר שני בטיפול בהבעה ויצירה וטיפול זוגי ומשפחתי מאוניברסיטת תל אביב. מתגוררת בתל אביב.</p>
       </div>
     </div>
   </section>
@@ -940,7 +1003,7 @@
           <li><a href="mailto:Lilach.therapy1@gmail.com"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><small>מייל</small>Lilach.therapy1@gmail.com</div></a></li>
           <li><a href="https://www.instagram.com/lilachyunger/" target="_blank" rel="noopener"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg></span><div><small>אינסטגרם</small><span dir="ltr" lang="en">@lilachyunger</span></div><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
           <li><a href="https://www.facebook.com/share/18929D6BzW/" target="_blank" rel="noopener"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg></span><div><small>פייסבוק</small>לעמוד שלי</div><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
-          <li><a href="#contact"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><small>הסטודיו</small>תל אביב, סמוך לכיכר רבין</div></a></li>
+          <li><a href="https://www.waze.com/ul?q=%D7%A9%D7%9C%D7%9E%D7%94%20%D7%94%D7%9E%D7%9C%D7%9A%2079%2C%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91-%D7%99%D7%A4%D7%95&amp;navigate=yes" target="_blank" rel="noopener"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><small>הסטודיו</small>שלמה המלך 79, תל אביב <span class="studio-waze">ניווט ב-Waze</span></div><span class="sr-only"> (נפתח בחלון חדש)</span></a></li>
         </ul>
       </div>
       <form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
